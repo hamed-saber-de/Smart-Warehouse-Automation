@@ -1,0 +1,2471 @@
+﻿<FactoryIO Type="MySavedScene" Year="2026" Month="10" Day="28" Hour="15" Minute="53" Second="49" Version="2.5.10" GUID="00000000-0000-0000-0000-000000000000">
+  <Description Data="" />
+  <Camera>
+    <CameraPosition Name="Current" Type="OrbitCamera">
+      <Data>
+        <CameraPosition X="66.51414" Y="15.85395" Z="13.00571" />
+        <PivotPosition X="41.9374" Y="1.0625" Z="16.39137" />
+      </Data>
+    </CameraPosition>
+  </Camera>
+  <Object Locked="False" GroupKey="54dafac0-5097-4729-8692-49e2ecbb5dfe">
+    <Proxy PrefabName="EmergencyStopButton" Key="fbf9d5ee-f282-4510-b2a9-b0ed2222683e">
+      <Position X="411" Y="12" Z="123" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_OM_Default_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Emergency Stop 0" Address="0" Key="b0af5385-b458-48da-8e5c-11a8780a07e4" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="54dafac0-5097-4729-8692-49e2ecbb5dfe">
+    <Proxy PrefabName="ElectricSwitchboard" Key="f76e2b1a-fafd-4725-a049-7f9f149f7b60">
+      <Position X="411" Y="12" Z="121" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="54dafac0-5097-4729-8692-49e2ecbb5dfe">
+    <Proxy PrefabName="StartPushButton" Key="23006dbc-5248-4f7b-80fd-37792461757a">
+      <Position X="412" Y="13" Z="123" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" Color="3" />
+    <OperatingMode Description="$C_PushButton_OM_MomentaryAction_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Start Button 0" Address="3" Key="76a86a54-7f93-4803-9a91-e9a7e955d75e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+        <BinaryOutput Name="Start Button 0 (Light)" Address="18" Key="86b58fc9-3756-43eb-8949-89581da42661" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="HandrailXL" Key="7e937a5d-74b0-4800-92fe-f13e56679341">
+      <Position X="424" Y="3" Z="134" />
+      <Rotation X="0" Y="0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="HandrailXL" Key="28590f8a-1cf2-4007-bddd-70186e8491db">
+      <Position X="405" Y="3" Z="114" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="HandrailXL" Key="282a5d56-72ba-49d5-b6a0-ab3363116997">
+      <Position X="406" Y="3" Z="166" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="CornerHandrail" Key="769e354a-aa43-486f-9efc-78a7d8288e04">
+      <Position X="409" Y="3" Z="151" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="CornerHandrail" Key="b4ae00e3-d085-4349-a753-87a3cf34f9a2">
+      <Position X="409" Y="3" Z="131" />
+      <Rotation X="0" Y="0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="HandrailXL" Key="b3d95e17-bcc0-42b2-9a32-00b104d83a13">
+      <Position X="426" Y="3" Z="147" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="HandrailXL" Key="2799353a-fa90-48a0-ba8b-d5911f354b7e">
+      <Position X="451" Y="3" Z="147" />
+      <Rotation X="0" Y="0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="HandrailXL" Key="6d0ae4fb-fdc5-4582-a7c8-26395a18bcb5">
+      <Position X="449" Y="3" Z="134" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="54dafac0-5097-4729-8692-49e2ecbb5dfe">
+    <Proxy PrefabName="Column" Key="763b2ad5-2099-4769-87aa-e91030396ba1">
+      <Position X="411" Y="8" Z="120" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="54dafac0-5097-4729-8692-49e2ecbb5dfe">
+    <Proxy PrefabName="StopPushButton" Key="c606a171-82e4-430c-8b13-773094a42190">
+      <Position X="410" Y="13" Z="123" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" Color="3" />
+    <OperatingMode Description="$C_PushButton_OM_MomentaryAction_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Stop Button 0" Address="1" Key="5acf196d-9fb3-4e45-b4fd-096ae7251587" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+        <BinaryOutput Name="Stop Button 0 (Light)" Address="5" Key="e0eec02b-1719-4985-8529-01e3fd8a4723" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="AlarmSiren" Key="75e162aa-9c1e-48e0-a62c-6ab3a4f3c385">
+      <Position X="476" Y="19" Z="162" />
+      <Rotation X="0" Y="0" Z="0.7071068" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="-1" Y="0" Z="0" />
+      <Right X="0" Y="1" Z="0" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_OM_Default_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Alarm Siren 0" Address="16" Key="3979413c-290f-4b2e-bd1a-379b774ae2de" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="WarningLight" Key="f722a3d0-ecaa-4e53-bb83-f19ee10747c7">
+      <Position X="476" Y="19" Z="156" />
+      <Rotation X="0" Y="0" Z="-0.7071068" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="-1" Y="0" Z="0" />
+      <Right X="0" Y="1" Z="0" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_OM_Default_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Warning Light 0" Address="17" Key="c93f3ccf-b30f-4883-8f7a-7e1b73d9dd19" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="ConveyorScale" Key="12abfe73-21f4-4fe9-9a3c-6ba419595474">
+      <Position X="422" Y="1" Z="141" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="1" />
+    <OperatingMode Description="$C_ConveyorScale_OM_Default100_NAME">
+      <GroupIO Description="Rotate">
+        <BinaryOutput Name="Conveyor Scale 0 (+)" Address="2" Key="c5a16802-7ac5-4f03-86f0-3597802ad8fa" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="Reverse">
+        <BinaryOutput Name="Conveyor Scale 0 (-)" Address="11" Key="5013ef25-02a6-4b02-b6a5-05806f1d81b7" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="Weight">
+        <AnalogueInput Name="Conveyor Scale 0 Weight (V)" Address="0" Key="3632a098-3787-4e28-9583-cbb0e0efa1c7" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="0" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="6cc8596d-3bcf-4c4b-970a-5a8a4619aa33">
+    <Proxy PrefabName="MetalCorner" Key="54263d55-6d6e-4295-b2ca-8c103b99ee83">
+      <Position X="419" Y="7" Z="144" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="6cc8596d-3bcf-4c4b-970a-5a8a4619aa33">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="1de843b0-298f-4aea-a702-54859a78426c">
+      <Position X="419" Y="8" Z="144" />
+      <Rotation X="0" Y="-0.7017013" Z="0" W="-0.7124712" />
+      <FineRotation>-0.8726766</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 0" Address="2" Key="5fce9d34-da83-4871-906b-6b3aec04eb77" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="78690e0d-729c-4e45-b26c-68621872a46a">
+    <Proxy PrefabName="MetalCorner" Key="5e3c42e8-f765-4bfd-aabf-2be5d3a3e99c">
+      <Position X="403" Y="7" Z="145" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="78690e0d-729c-4e45-b26c-68621872a46a">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="66454e42-6c24-47ad-b60f-836d16b9b17c">
+      <Position X="403" Y="8" Z="145" />
+      <Rotation X="0" Y="-0.7016917" Z="0" W="-0.7124807" />
+      <FineRotation>-0.8742244</FineRotation>
+      <FinePosition>-0.025</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 1" Address="4" Key="55e09f76-4ff0-4811-86aa-7f34e9a06f57" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="32fb6b5e-5ad0-4aeb-9bbd-fe6d86155dac">
+    <Proxy PrefabName="Rack" Key="f122c161-f55d-4702-aac6-44fe6660382a">
+      <Position X="326" Y="29" Z="40" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="StackerCrane" Key="41efc790-21bb-47bb-8d76-859ad1f1e4f6">
+      <Position X="309" Y="37" Z="51" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_StackerCrane_OM_Numerical_NAME">
+      <GroupIO Description="targetPosition">
+        <IntOutput Name="Stacker Crane 0 Target Position" Address="0" Key="ee27a42d-c261-4341-aa98-1170168ba66d" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="0" />
+      </GroupIO>
+      <GroupIO Description="cartMoving">
+        <BinaryInput Name="Stacker Crane 0 Moving-X" Address="5" Key="70a77f0a-f1c5-419b-b962-ff4a92f926d7" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+      </GroupIO>
+      <GroupIO Description="platformMoving">
+        <BinaryInput Name="Stacker Crane 0 Moving-Z" Address="6" Key="12a8b16f-17a2-46b0-93a6-e8d3fae2ebfc" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+      </GroupIO>
+      <GroupIO Description="leftLimit">
+        <BinaryInput Name="Stacker Crane 0 Left Limit" Address="7" Key="239398df-4782-48ae-aff5-9371ead20b11" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+      </GroupIO>
+      <GroupIO Description="middleLimit">
+        <BinaryInput Name="Stacker Crane 0 Middle Limit" Address="8" Key="5654f745-33cf-44ed-acff-fa79335e41e9" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="rightLimit">
+        <BinaryInput Name="Stacker Crane 0 Right Limit" Address="9" Key="f60b9191-568f-4113-b2f3-d6bad4d31911" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+      </GroupIO>
+      <GroupIO Description="forksToLeft">
+        <BinaryOutput Name="Stacker Crane 0 (Left)" Address="1" Key="7f2cfe83-dce7-406e-9ed4-dff07f69142c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="forksToRight">
+        <BinaryOutput Name="Stacker Crane 0 (Right)" Address="25" Key="701653cd-08eb-4312-8fbb-f70c6f5baa1f" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+      </GroupIO>
+      <GroupIO Description="lift">
+        <BinaryOutput Name="Stacker Crane 0 Lift" Address="26" Key="8c4a0108-2631-4cef-b7a7-0253c90c311d" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="32fb6b5e-5ad0-4aeb-9bbd-fe6d86155dac">
+    <Proxy PrefabName="Rack" Key="d7b6c126-4912-4f23-a686-115bc4501360">
+      <Position X="299" Y="29" Z="40" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="32fb6b5e-5ad0-4aeb-9bbd-fe6d86155dac">
+    <Proxy PrefabName="Rack" Key="994f22b8-2057-49ef-b054-f570aef0efc4">
+      <Position X="272" Y="29" Z="40" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="LightCurtainEmitter" Key="d8ceacbc-b924-46c8-bd60-77249ea14d9c">
+      <Position X="379" Y="13" Z="135" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_LightCurtainEmitter_OM_Numerical_NAME">
+      <GroupIO Description="default">
+        <IntInput Name="Light Array Emitter 1 (Value)" Address="1" Key="dfd0892a-556a-4915-8c03-8c15ccc6e3ce" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="0" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="LightCurtainReceiver" Key="9455d126-84e2-4150-a23a-efeb6b98405b">
+      <Position X="379" Y="12" Z="145" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Rack" Key="b3a8feb8-4c32-41e8-b080-4efe885a133a">
+      <Position X="330" Y="30" Z="101" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="StackerCrane" Key="611f8450-0b00-4720-b599-0ccfae5a7272">
+      <Position X="313" Y="38" Z="111" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_StackerCrane_OM_Numerical_NAME">
+      <GroupIO Description="targetPosition">
+        <IntOutput Name="Stacker Crane 2 Target Position" Address="2" Key="269e55ef-429e-470d-97e3-990a0e809501" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="0" />
+      </GroupIO>
+      <GroupIO Description="cartMoving">
+        <BinaryInput Name="Stacker Crane 2 Moving-X" Address="15" Key="9b934548-6f0f-4597-af47-d5c3fd503563" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="platformMoving">
+        <BinaryInput Name="Stacker Crane 2 Moving-Z" Address="16" Key="a132e0b2-c1d5-489b-9cc6-134d9b800436" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="leftLimit">
+        <BinaryInput Name="Stacker Crane 2 Left Limit" Address="17" Key="3f902623-2d82-43d8-bfc1-702afee30e61" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="middleLimit">
+        <BinaryInput Name="Stacker Crane 2 Middle Limit" Address="18" Key="f603cde1-6d6c-453d-a96b-726406bb26aa" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="rightLimit">
+        <BinaryInput Name="Stacker Crane 2 Right Limit" Address="19" Key="9df4e67e-21f2-4cce-ad70-eb6abc2b1cda" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="forksToLeft">
+        <BinaryOutput Name="Stacker Crane 2 (Left)" Address="37" Key="0ec241da-7b40-434c-86a4-2a7999635063" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="forksToRight">
+        <BinaryOutput Name="Stacker Crane 2 (Right)" Address="38" Key="6b6b1196-7007-4b2a-a40d-7f758e60e425" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="lift">
+        <BinaryOutput Name="Stacker Crane 2 Lift" Address="39" Key="33108f9d-37ec-4310-8d54-f19a8f6a3638" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Rack" Key="268cb3ee-f1ce-43d0-ab95-d05f593200fc">
+      <Position X="303" Y="30" Z="101" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Rack" Key="228c1846-f480-4952-94f7-5e080bbcb78a">
+      <Position X="276" Y="30" Z="101" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="dd140841-98bf-4fc8-a52b-d76894b5afcd">
+    <Proxy PrefabName="Rack" Key="f53a9c8b-880e-48eb-bc79-4fe44a5aaee9">
+      <Position X="325" Y="28" Z="164" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="dd140841-98bf-4fc8-a52b-d76894b5afcd">
+    <Proxy PrefabName="StackerCrane" Key="a16751a9-ac56-48a9-ae49-93b772fff566">
+      <Position X="308" Y="39" Z="175" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_StackerCrane_OM_Numerical_NAME">
+      <GroupIO Description="targetPosition">
+        <IntOutput Name="Stacker Crane 1 Target Position" Address="1" Key="392a588c-9c7d-4ce4-a376-41f9e9bc88a3" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="0" />
+      </GroupIO>
+      <GroupIO Description="cartMoving">
+        <BinaryInput Name="Stacker Crane 1 Moving-X" Address="10" Key="80623896-d4a7-4492-be0d-1f5f169143ef" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="platformMoving">
+        <BinaryInput Name="Stacker Crane 1 Moving-Z" Address="11" Key="b88e9011-f1f0-4d43-badc-1e3eac7929b1" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="leftLimit">
+        <BinaryInput Name="Stacker Crane 1 Left Limit" Address="12" Key="49642809-bc00-4ebf-9438-bded2a54a1cc" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="middleLimit">
+        <BinaryInput Name="Stacker Crane 1 Middle Limit" Address="13" Key="86d8b40e-5a95-4562-9c78-ff42201452a9" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="rightLimit">
+        <BinaryInput Name="Stacker Crane 1 Right Limit" Address="14" Key="36664a5d-e9dd-4591-a094-c245de128c9b" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="forksToLeft">
+        <BinaryOutput Name="Stacker Crane 1 (Left)" Address="31" Key="b007818b-3bcd-40f3-b6f3-736a4bb71583" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="forksToRight">
+        <BinaryOutput Name="Stacker Crane 1 (Right)" Address="32" Key="d99249c1-ce7f-41a6-a72d-33b7dbd34ecf" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="lift">
+        <BinaryOutput Name="Stacker Crane 1 Lift" Address="33" Key="0894f866-5f96-4b6c-86c1-5a7119f79c23" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="dd140841-98bf-4fc8-a52b-d76894b5afcd">
+    <Proxy PrefabName="Rack" Key="16f8758f-5163-4d03-ac51-a9c082344509">
+      <Position X="298" Y="28" Z="164" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="dd140841-98bf-4fc8-a52b-d76894b5afcd">
+    <Proxy PrefabName="Rack" Key="d0d3c32c-780f-411a-8396-4951dea116c2">
+      <Position X="271" Y="28" Z="164" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="36b07481-e7ef-464a-90c2-5768d52aff3d">
+      <Position X="370" Y="8" Z="209" />
+      <Rotation X="0" Y="-0.6962222" Z="0" W="-0.7178264" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 2" Address="20" Key="1a037272-54a4-478b-b40d-0a331c06a457" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="4a981daf-7be6-46fe-aad8-cc2d734f7fa4">
+      <Position X="370" Y="7" Z="209" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="8ce4a77b-97c8-45b6-8f9e-5c0a5ea5a695">
+      <Position X="380" Y="7" Z="145" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="4203f731-84ce-4f93-8508-d8fdf1abd790">
+      <Position X="376" Y="8" Z="145" />
+      <Rotation X="0" Y="-0.6962222" Z="0" W="-0.7178264" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="3" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 3" Address="21" Key="8e2f9363-6998-4a85-9890-e825c66c88ba" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="e73243ca-d121-4841-938c-cf63eb6d1dd0">
+    <Proxy PrefabName="MetalCorner" Key="89d3bf2c-8fd7-4be5-a8b9-6c43f4fd70e1">
+      <Position X="352" Y="8" Z="60" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="e73243ca-d121-4841-938c-cf63eb6d1dd0">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="3b1a05aa-b8e8-4e72-b7c8-71d620ec59b8">
+      <Position X="352" Y="9" Z="60" />
+      <Rotation X="0" Y="0.9998833" Z="0" W="0.01527649" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="4" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 4" Address="22" Key="15b6d010-2a15-4fa3-8baf-d19203955764" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor2M" Key="ffe6a7b5-247e-4f81-8a09-2dcd9dd9d7ad">
+      <Position X="435" Y="5" Z="140" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (2m) 0" Address="0" Key="f7763868-2698-4c68-90d7-199afe4bc244" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor2M" Key="cea9315d-9ec8-4f89-b4d0-7f11fe17c397">
+      <Position X="409" Y="5" Z="140" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (2m) 1" Address="3" Key="3e523ee8-af04-4f39-b132-26f736d4bf7b" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor6M" Key="137e66b2-6e7f-43a4-b3cb-b7d9e2139233">
+      <Position X="397" Y="5" Z="168" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (6m) 0" Address="9" Key="36492af5-d6a1-4865-aed8-b6aefc2514df" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="CurvedRollerConveyor" Key="55f33533-f107-4522-af3e-ec865148a382">
+      <Position X="393" Y="5" Z="200" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="1" />
+    <OperatingMode Description="$C_CurvedRollerConveyor_OM_CCW_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Curved Roller Conveyor 0 CCW" Address="8" Key="acf947f5-14dd-497e-b8d6-01b3b978f189" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Turntable" Key="9c1c73eb-fa88-4818-a488-8264b84daf43">
+      <Position X="346" Y="5" Z="204" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Turntable_OM_Monostable_NAME">
+      <GroupIO Description="roll">
+        <BinaryOutput Name="Turntable 1 Roll (+)" Address="19" Key="3e29a718-11e2-442b-b801-4aa0e7a3de7b" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="reverse">
+        <BinaryOutput Name="Turntable 1 Roll (-)" Address="22" Key="f13118d4-d6ae-439e-8270-2b860a883b53" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="turn">
+        <BinaryOutput Name="Turntable 1 Turn" Address="29" Key="6f1471f9-f9f4-4c1b-b8e1-496a41985318" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch0">
+        <BinaryInput Name="Turntable 1 (Limit 0)" Address="27" Key="7035f3f7-4d94-4ff9-8ee0-8d9b50553bd8" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch90">
+        <BinaryInput Name="Turntable 1 (Limit 90)" Address="28" Key="b5e18b58-4f1d-4ba3-82af-b5b01360ba1f" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="frontLimit">
+        <BinaryInput Name="Turntable 1 (Front Limit)" Address="29" Key="cfd25dd9-fbef-4f97-a265-b2cdf2f010ee" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="backLimit">
+        <BinaryInput Name="Turntable 1 (Back Limit)" Address="30" Key="3504e9d0-5103-439a-ba30-bc0e41454896" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Turntable" Key="c9305a87-df4d-43ba-9705-240e08b640bc">
+      <Position X="351" Y="5" Z="140" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Turntable_OM_Monostable_NAME">
+      <GroupIO Description="roll">
+        <BinaryOutput Name="Turntable 2 Roll (+)" Address="14" Key="38597db0-e2cd-4ccd-9f12-da840a61fa81" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="reverse">
+        <BinaryOutput Name="Turntable 2 Roll (-)" Address="15" Key="7d4c9de3-9665-4933-b7ef-906ab5077fc0" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="turn">
+        <BinaryOutput Name="Turntable 2 Turn" Address="20" Key="a4cf8686-2a51-436f-a455-aef16e3b3580" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch0">
+        <BinaryInput Name="Turntable 2 (Limit 0)" Address="31" Key="7a1416dd-4656-43bf-b077-2bef302a79b8" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch90">
+        <BinaryInput Name="Turntable 2 (Limit 90)" Address="32" Key="e090109b-4c48-4c78-90b0-57afb5024ff8" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="frontLimit">
+        <BinaryInput Name="Turntable 2 (Front Limit)" Address="33" Key="cbbd177c-766d-4088-a7fd-b22eb67e367c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="backLimit">
+        <BinaryInput Name="Turntable 2 (Back Limit)" Address="34" Key="72cc4cbc-3ef6-4453-8cbe-638dccdd02bb" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor6M" Key="6cd5cfa7-2f33-4ca8-84a1-14565207ea44">
+      <Position X="398" Y="5" Z="112" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="3" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (6m) 3" Address="21" Key="acb7fcbd-4bdc-4ec0-b86c-6e2458da21f7" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="CurvedRollerConveyor" Key="759cfc2d-bdd6-4783-ad4b-5524e7d41829">
+      <Position X="394" Y="5" Z="80" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_CurvedRollerConveyor_OM_CW_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Curved Roller Conveyor 2 CW" Address="23" Key="3452c21e-4f94-4834-a182-ef83ddc0269c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor4M" Key="61e1b636-bc9c-480e-8bff-dc79b0c70035">
+      <Position X="370" Y="5" Z="76" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (4m) 1" Address="27" Key="64e8d8d3-7351-4e6a-8ca2-6c9e6d9b79eb" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Turntable" Key="22f2dfb2-a792-44dc-b143-2669cfac5890">
+      <Position X="347" Y="5" Z="76" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="3" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Turntable_OM_Monostable_NAME">
+      <GroupIO Description="roll">
+        <BinaryOutput Name="Turntable 3 Roll (+)" Address="28" Key="2288c4c5-b832-4e79-b67d-a4ae3f303d59" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="reverse">
+        <BinaryOutput Name="Turntable 3 Roll (-)" Address="30" Key="b2fed19a-26e7-4885-b63c-ce1223dbaf81" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="turn">
+        <BinaryOutput Name="Turntable 3 Turn" Address="34" Key="9762c728-cce9-4d5f-a4f6-fea9c841f355" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch0">
+        <BinaryInput Name="Turntable 3 (Limit 0)" Address="35" Key="09f81ede-ae5d-49b1-a0f5-57e4d3c0444f" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch90">
+        <BinaryInput Name="Turntable 3 (Limit 90)" Address="36" Key="a910af35-d0b0-4f94-8172-d640f68554ab" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="frontLimit">
+        <BinaryInput Name="Turntable 3 (Front Limit)" Address="37" Key="6748b5b6-1a46-46c2-aefb-bfa0e075349a" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="backLimit">
+        <BinaryInput Name="Turntable 3 (Back Limit)" Address="38" Key="202b91ef-5451-44a2-a288-91a1fa24832e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor2M" Key="405058ce-ea7f-4cdf-92b1-4aa297520768">
+      <Position X="351" Y="5" Z="124" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="4" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (2m) 4" Address="40" Key="49f3152d-1225-4688-85fb-fdd31929a1d9" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor4M" Key="f40bdb05-e215-470b-9c46-3cb55d30f97f">
+      <Position X="369" Y="5" Z="204" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (4m) 2" Address="10" Key="72c14f52-dbe4-4b7c-8dc4-5e1039a8c93d" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor2M" Key="9ee9ed7c-74ba-49cf-ac66-331e0418f81c">
+      <Position X="346" Y="5" Z="188" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (2m) 2" Address="13" Key="e35306f1-28ac-4fde-9033-8a0b3baae8c2" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="6951f5ce-c043-40c2-99ef-ad67a35b3a0e">
+      <Position X="364" Y="7" Z="145" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="5c1765fa-e346-49b5-9550-24bd966535e1">
+      <Position X="360" Y="8" Z="145" />
+      <Rotation X="0" Y="-0.6962222" Z="0" W="-0.7178264" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="5" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 5" Address="39" Key="147de027-c442-44a9-a53e-6cd0a57bf6c7" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="fd99daa4-4a6e-4914-a2fd-80df295814ee">
+    <Proxy PrefabName="MetalCorner" Key="f70d8a50-eed3-4425-862b-cf635f17f221">
+      <Position X="356" Y="7" Z="121" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="fd99daa4-4a6e-4914-a2fd-80df295814ee">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="10e4cb5a-5d86-49a1-9ddb-199608e13e75">
+      <Position X="356" Y="8" Z="121" />
+      <Rotation X="0" Y="0.9998834" Z="0" W="0.01527649" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="6" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 6" Address="40" Key="187e1f03-e641-4544-8317-aa590b7eac2d" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="LightCurtainReceiver" Key="c6420f8b-bdc1-4461-8fa5-6e4357887604">
+      <Position X="393" Y="13" Z="126" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="LightCurtainEmitter" Key="67c21942-5c1e-4740-97b5-6fecd765f183">
+      <Position X="403" Y="13" Z="126" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_LightCurtainEmitter_OM_Numerical_NAME">
+      <GroupIO Description="default">
+        <IntInput Name="Light Array Emitter 0 (Value)" Address="0" Key="b9aec028-7f28-484e-97f5-6d2712d0febf" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="0" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="ChainTransfer" Key="3f802110-8d70-452e-a8ca-d956564cbc30">
+      <Position X="398" Y="5" Z="140" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_OM_Default_NAME">
+      <GroupIO Description="group_roll">
+        <BinaryOutput Name="Chain Transfer 0 (+)" Address="4" Key="89015430-2bcf-4d4c-b325-c792b8b0cfba" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="group1_reverse">
+        <BinaryOutput Name="Chain Transfer 0 (-)" Address="6" Key="850a85ec-a4be-4dca-8f01-1fa39b81a7e7" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="group2_divertleft">
+        <BinaryOutput Name="Chain Transfer 0 (Left)" Address="7" Key="7b708d84-49b1-4458-a93c-3ac09b6d2112" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="group3_divertright">
+        <BinaryOutput Name="Chain Transfer 0 (Right)" Address="51" Key="e7971c93-224f-49ab-9638-49b2294436a0" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="b4318cc4-5e94-4b83-98aa-5021b0ceae25">
+      <Position X="402" Y="8" Z="158" />
+      <Rotation X="0" Y="0.9999971" Z="0" W="-0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="7" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 7" Address="23" Key="58c24a84-d18e-41b7-ad46-75582b3215db" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="8e2c5122-eb7f-4f50-b035-75a1042f68cb">
+      <Position X="402" Y="7" Z="158" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="f6322e20-d156-43c8-a4fc-c1e9efd01e24">
+      <Position X="402" Y="7" Z="172" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="b5fe5fc3-2030-451e-95c1-22374ac3665c">
+      <Position X="402" Y="8" Z="172" />
+      <Rotation X="0" Y="0.9999971" Z="0" W="-0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="8" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 8" Address="24" Key="a9bdae7a-e546-4bb3-8e8a-dfc32dc7dbf5" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="90ecfe45-bfd1-4f0f-bbc7-ba792affe1d6">
+      <Position X="402" Y="7" Z="183" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="dca76289-1da7-4594-992a-851dc00d780c">
+      <Position X="402" Y="8" Z="183" />
+      <Rotation X="0" Y="0.9999971" Z="0" W="-0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="9" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 9" Address="25" Key="f887760a-93c3-4a04-a776-0c13ea2e1ce8" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="b958982a-3986-425d-8ca3-19fbf2e2ac44">
+      <Position X="402" Y="7" Z="192" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="ce398cc6-9848-4523-8b40-55747caabe79">
+      <Position X="402" Y="8" Z="192" />
+      <Rotation X="0" Y="0.9999971" Z="0" W="-0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="10" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 10" Address="26" Key="8a3d3024-0a25-4ed4-b902-b37dfeca86e0" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="9c74b307-3953-400a-9efa-764512644ada">
+      <Position X="383" Y="7" Z="209" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="c04aef82-c895-4690-88fd-9f01ce403f92">
+      <Position X="383" Y="8" Z="209" />
+      <Rotation X="0" Y="-0.7088058" Z="0" W="-0.7054037" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="11" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 11" Address="41" Key="21ffee2a-eb83-4062-8f69-bb582cca1b33" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="50756a43-6286-416c-ab95-4ef34ab5bd37">
+      <Position X="355" Y="7" Z="209" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="7a34b8fe-a414-4e7b-b195-4b2d2a3e8de1">
+      <Position X="355" Y="8" Z="209" />
+      <Rotation X="0" Y="0.7088058" Z="0" W="0.7054037" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="12" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 12" Address="42" Key="a8f57be7-fa91-470d-893f-5b3cf6fc0c47" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="ed60cc32-1753-4bbe-bf13-363883a57f36">
+      <Position X="374" Y="7" Z="209" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="c2309ce5-2f4c-4cf0-b94f-4a1f6d0171cd">
+      <Position X="374" Y="8" Z="209" />
+      <Rotation X="0" Y="0.7088058" Z="0" W="0.7054037" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="13" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 13" Address="43" Key="ef112ec1-6767-4e7d-9d40-47666354b83e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="9cee539c-c2d2-43e7-853c-656fc4711718">
+      <Position X="403" Y="8" Z="128" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="4f9fa653-c95c-49c6-8226-c32e3b50186a">
+      <Position X="403" Y="9" Z="128" />
+      <Rotation X="0" Y="0.9999971" Z="0" W="-0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="14" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 14" Address="44" Key="d3fe9ecf-68c8-4cfb-a855-76d27c388a98" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="bd09935e-bf77-4d42-87be-e1f65cc26d9d">
+      <Position X="403" Y="7" Z="116" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="b9cb720f-057c-4006-b46c-e3b762df0612">
+      <Position X="403" Y="8" Z="116" />
+      <Rotation X="0" Y="-0.9999971" Z="0" W="0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="15" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 15" Address="45" Key="1078b054-799d-44d6-9d98-4297f9bb9cf6" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="4ee2560d-f8a1-4117-859e-36558ea185fb">
+      <Position X="403" Y="7" Z="108" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="db62454d-b9ac-48b0-b9ba-10e512c3522d">
+      <Position X="403" Y="8" Z="108" />
+      <Rotation X="0" Y="0.9999971" Z="0" W="-0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="16" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 16" Address="46" Key="f805a3f0-b2c3-4706-869d-14320997464a" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="afc66825-fe05-468c-b665-d98dc823f745">
+      <Position X="403" Y="7" Z="100" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="be1c5c98-debb-49ea-8140-d688699e1939">
+      <Position X="403" Y="8" Z="100" />
+      <Rotation X="0" Y="0.9999971" Z="0" W="-0.00240565" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="17" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 17" Address="47" Key="948f00c1-3149-4abb-89f7-657e25186c82" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="4d4f17a0-7c78-49ee-9822-5ff5f06001a6">
+      <Position X="403" Y="7" Z="90" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="e7cb2f4c-ca3f-4420-93a4-0f3e94c13781">
+      <Position X="403" Y="8" Z="90" />
+      <Rotation X="0" Y="-0.9999971" Z="0" W="0.002405673" />
+      <FineRotation>180.2757</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="18" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 18" Address="48" Key="e3cdfd75-e575-4642-9e83-26f4e506ee36" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="LightCurtainEmitter" Key="ac8c3571-19bb-4029-8403-40c113c6a55b">
+      <Position X="402" Y="13" Z="153" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_LightCurtainEmitter_OM_Numerical_NAME">
+      <GroupIO Description="default">
+        <IntInput Name="Light Array Emitter 2 (Value)" Address="2" Key="c0d14327-d3fe-4343-b8c1-d522c3072028" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="0" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="LightCurtainReceiver" Key="e17db062-b915-4751-968a-dc43de404603">
+      <Position X="392" Y="13" Z="153" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="FreeRoller" Key="66b3551c-6190-43fb-a7d1-e43682f2ef61">
+      <Position X="390" Y="5" Z="140" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="79fd2e75-6d9f-474b-a5c1-56e33c0f94ee">
+      <Position X="403" Y="8" Z="135" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="885285cf-c8d8-40ba-8bfb-21bf51b0cfaf">
+      <Position X="403" Y="9" Z="135" />
+      <Rotation X="0" Y="0.999971" Z="0" W="0.007628977" />
+      <FineRotation>-0.8742244</FineRotation>
+      <FinePosition>-0.025</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="19" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 19" Address="49" Key="b1c7f2a6-3cdd-43f8-8a0f-6583b37b725c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="5698b712-bbd8-4a46-a393-82fd02d9546e">
+      <Position X="402" Y="7" Z="146" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="c83436cb-f4fa-48b2-b6eb-349714c0b75e">
+      <Position X="402" Y="8" Z="146" />
+      <Rotation X="0" Y="0.999971" Z="0" W="0.007628977" />
+      <FineRotation>-0.8742244</FineRotation>
+      <FinePosition>-0.025</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="20" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 20" Address="50" Key="0df62dba-2085-4991-a83c-2eb295589a21" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Aligner3" Key="60e30394-babb-497a-aa91-a0ac4b210e8a">
+      <Position X="394" Y="8" Z="128" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="6" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Aligner3" Key="3929dc03-8251-4c95-92b8-ba262c51d211">
+      <Position X="393" Y="8" Z="153" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Emitter" Key="cfefd443-45ca-46b1-8a96-6f3b1844dc52">
+      <Position X="437" Y="10" Z="140" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Emitter_OM_Default_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Emitter 0 (Emit)" Address="24" Key="c5b39e33-5c3a-46f0-8621-cdb3afcc02e3" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="True" />
+      </GroupIO>
+    </OperatingMode>
+    <Emitter MinTimeToEmit="3" MaxTimeToEmit="4" UpTo="0" RandomPartPosition="False" RandomPartOrientation="False">
+      <Bases SquarePallet="True" />
+      <Parts BoxS="True" PalletizingBox="True" />
+    </Emitter>
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="8c61aad0-7745-4f2a-994e-f859b64493aa">
+      <Position X="393" Y="7" Z="126" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="236df629-9447-4c01-8295-1951b2bfb1a0">
+      <Position X="403" Y="7" Z="126" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="26f97771-d2ad-4cf1-b785-c53aa2d1e84a">
+      <Position X="402" Y="7" Z="153" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="d83aaec0-c5a6-4e10-bcf4-bcb9fce2d653">
+      <Position X="392" Y="7" Z="153" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="0ab864ef-7174-4b7f-aabf-1cfb9935b32f">
+    <Proxy PrefabName="MetalCorner" Key="30f05ab3-1e7b-4e1b-9f89-ab4850983726">
+      <Position X="377" Y="8" Z="71" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="0ab864ef-7174-4b7f-aabf-1cfb9935b32f">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="02cd4dfe-8238-404c-9865-a1589e8959ff">
+      <Position X="377" Y="9" Z="71" />
+      <Rotation X="0" Y="0.7178264" Z="0" W="-0.6962222" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="22" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 22" Address="52" Key="cb3dec77-ed7b-481f-bb02-07d0c3e6081a" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="3efe870a-8138-44ec-857d-a13ce6a6c0c0">
+      <Position X="367" Y="7" Z="71" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="9d7d8b8c-eb19-406a-a681-17229e8e0fb3">
+      <Position X="367" Y="8" Z="71" />
+      <Rotation X="0" Y="0.7178264" Z="0" W="-0.6962221" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="23" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 23" Address="53" Key="2908084c-1335-4418-92ad-3989fdca344f" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="MetalCorner" Key="12aff139-a4a8-4364-9884-86d831c43860">
+      <Position X="357" Y="7" Z="71" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="d601bb6f-9745-4052-8ba0-ff8c90ca696e">
+      <Position X="357" Y="8" Z="71" />
+      <Rotation X="0" Y="0.7178264" Z="0" W="-0.6962222" />
+      <FineRotation>358.2496</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="24" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 24" Address="54" Key="8bb03026-93dc-4839-9812-2e575c0cf938" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="LoadingConveyor" Key="808f25cb-975e-4c6f-b157-cb0a7510b3e3">
+      <Position X="347" Y="5" Z="63" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Loading Conveyor 0" Address="35" Key="8924a505-4558-430f-9b0b-70b1ace88c11" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Aligner3" Key="3ab40c1d-00e4-44b5-8b4d-925078e5af04">
+      <Position X="402" Y="8" Z="129" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0.075</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="SafeguardL" Key="0c6cf503-fa15-4367-99f6-b2cfd386496a">
+      <Position X="389" Y="10" Z="276" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Column" Key="45b84b3e-f77c-449f-afd3-c6116578d009">
+      <Position X="356" Y="8" Z="58" />
+      <Rotation X="0" Y="-0.7071069" Z="0" W="0.7071066" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="LoadingConveyor" Key="1485ae62-f380-4376-9e83-73bf00850013">
+      <Position X="263" Y="8" Z="64" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Loading Conveyor 1" Address="41" Key="766369d1-cb8d-4c9b-8930-af26488c36f8" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="Turntable" Key="377466da-0d0a-455f-9106-3efe587ef5d1">
+      <Position X="263" Y="8" Z="76" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Turntable_OM_Monostable_NAME">
+      <GroupIO Description="roll">
+        <BinaryOutput Name="Turntable 0 Roll (+)" Address="50" Key="83265a1c-c579-4e12-825c-60d6d15e1db7" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="reverse">
+        <BinaryOutput Name="Turntable 0 Roll (-)" Address="52" Key="3a70d4d5-ab38-47e1-b892-77fea647628b" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="turn">
+        <BinaryOutput Name="Turntable 0 Turn" Address="53" Key="17085df3-da12-430f-8c1a-cb82fa115f94" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch0">
+        <BinaryInput Name="Turntable 0 (Limit 0)" Address="55" Key="f8851226-3469-4a2d-9180-74171110e672" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch90">
+        <BinaryInput Name="Turntable 0 (Limit 90)" Address="57" Key="3a392b5b-8d63-4090-a402-1d47a12d7aa3" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="frontLimit">
+        <BinaryInput Name="Turntable 0 (Front Limit)" Address="58" Key="d7c0cb74-4c49-4ce0-b62c-2edb20247a55" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="backLimit">
+        <BinaryInput Name="Turntable 0 (Back Limit)" Address="59" Key="1e323f39-51dd-4f39-aa7f-3c1bd0d255e0" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="Remover" Key="adac74cc-5476-4fde-bbae-ea7c686fa14c">
+      <Position X="247" Y="12" Z="76" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="3" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Remover_OM_Default_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Remover 3 (Remove)" Address="54" Key="69fdb654-4d22-4586-af00-59c1c79762d5" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="True" />
+      </GroupIO>
+    </OperatingMode>
+    <Remover>
+      <Bases Pallet="True" SquarePallet="True" StackableBox="True" />
+      <Parts BoxS="True" BoxM="True" BoxL="True" PalletizingBox="True" RawMaterialBlue="True" RawMaterialGreen="True" RawMaterialMetal="True" ProductBaseBlue="True" ProductBaseGreen="True" ProductBaseMetal="True" ProductLidBlue="True" ProductLidGreen="True" ProductLidMetal="True" StackableBox="True" />
+    </Remover>
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="e0ce0f37-2d64-420d-bed2-07da14c3f7fa">
+      <Position X="252" Y="11" Z="71" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="25" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 25" Address="60" Key="710e158c-e5e8-4b3d-950d-b586a50795a3" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="MetalCorner" Key="78106a48-930d-4491-a214-d1453f856420">
+      <Position X="252" Y="10" Z="71" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="MetalCorner" Key="75c858e9-d8db-4eb7-915a-00ea6269e6c4">
+      <Position X="268" Y="10" Z="60" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="a982f2d0-b530-4a27-9cd6-0a1c8c6a0f5d">
+      <Position X="268" Y="11" Z="60" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="26" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 26" Address="61" Key="2ea295d0-d686-4d16-8abe-8f1b8c909ee9" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="80fcd524-37e0-46bd-a5d4-06fc233dd34f">
+    <Proxy PrefabName="RollerConveyor2M" Key="d9d413ff-2cad-409b-a704-f4fe93ff38e3">
+      <Position X="247" Y="8" Z="76" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="3" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (2m) 3" Address="45" Key="dc924a86-1d9f-4d2f-b22a-7fc09fff36ba" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Aligner3" Key="40f58f69-d847-4aad-92bf-34e261f474a9">
+      <Position X="375" Y="8" Z="72" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0.075</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="Aligner3" Key="7ec61569-5219-40f3-80e0-325bf56086e4">
+      <Position X="374" Y="8" Z="80" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0.025</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="76e7f680-31c7-4195-93d4-a881c4f073b0">
+    <Proxy PrefabName="Aligner3" Key="9ad3a85a-cbda-40b9-9dfd-17df2df1a4b6">
+      <Position X="343" Y="8" Z="63" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0.05</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="76e7f680-31c7-4195-93d4-a881c4f073b0">
+    <Proxy PrefabName="Aligner3" Key="cf4a1de0-f590-47e3-8fd2-eaa62d93365e">
+      <Position X="351" Y="8" Z="64" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0.075</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="RollerConveyor4M" Key="1801e661-f137-43e4-918a-0c6bb057ee89">
+      <Position X="374" Y="5" Z="140" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (4m) 0" Address="36" Key="787d51ad-c2c6-4165-aa84-368973423bc9" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="Turntable" Key="0627c29b-1f7f-455c-a212-60312419551a">
+      <Position X="267" Y="8" Z="135" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="4" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Turntable_OM_Monostable_NAME">
+      <GroupIO Description="roll">
+        <BinaryOutput Name="Turntable 4 Roll (+)" Address="42" Key="51cee149-6f6e-476a-aa3d-5bb733185c33" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="reverse">
+        <BinaryOutput Name="Turntable 4 Roll (-)" Address="43" Key="5bbdf8ad-7438-441c-8c95-f48619e4829e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="turn">
+        <BinaryOutput Name="Turntable 4 Turn" Address="44" Key="c6aa7029-fc06-47c1-901d-7a04eab1e82d" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch0">
+        <BinaryInput Name="Turntable 4 (Limit 0)" Address="56" Key="7917c226-1c08-46d5-b2d5-2a9b6190a8ed" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch90">
+        <BinaryInput Name="Turntable 4 (Limit 90)" Address="62" Key="0f63cc8a-45a7-4951-b8c3-7a21b5cb9698" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="frontLimit">
+        <BinaryInput Name="Turntable 4 (Front Limit)" Address="63" Key="732370b8-34eb-4799-bb43-a1605cf59d4c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="backLimit">
+        <BinaryInput Name="Turntable 4 (Back Limit)" Address="64" Key="f502b8cf-4f3f-431e-8637-80beb441429b" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="e1ae3bdd-28be-460d-93f2-26783bee6581">
+      <Position X="256" Y="11" Z="130" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="27" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 27" Address="65" Key="39f6a0d2-8092-4006-9501-80a625f5ad51" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="MetalCorner" Key="1d43c386-8804-4fdd-b360-28c4ead7c5a1">
+      <Position X="256" Y="10" Z="130" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="RollerConveyor2M" Key="5c1b744d-90fc-43f6-89c4-5270cf25a4c0">
+      <Position X="251" Y="8" Z="135" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="5" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (2m) 5" Address="47" Key="a621cb3d-46b0-405a-8fea-f45e1715c7cb" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="Remover" Key="8efb0a33-95c8-431d-844b-62a603cc01eb">
+      <Position X="251" Y="12" Z="135" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="0" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Remover_OM_Default_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Remover 0 (Remove)" Address="49" Key="c5e59b33-c199-42fd-9412-89478aad1b73" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="True" />
+      </GroupIO>
+    </OperatingMode>
+    <Remover>
+      <Bases Pallet="True" SquarePallet="True" StackableBox="True" />
+      <Parts BoxS="True" BoxM="True" BoxL="True" PalletizingBox="True" RawMaterialBlue="True" RawMaterialGreen="True" RawMaterialMetal="True" ProductBaseBlue="True" ProductBaseGreen="True" ProductBaseMetal="True" ProductLidBlue="True" ProductLidGreen="True" ProductLidMetal="True" StackableBox="True" />
+    </Remover>
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="LoadingConveyor" Key="d9ea4527-abc2-4ea4-b7f3-e431585e2f63">
+      <Position X="267" Y="8" Z="123" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="2" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Loading Conveyor 2" Address="55" Key="a989e084-135a-45b2-bd25-2399aa938e9e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="MetalCorner" Key="61e7d4a2-d01e-4bd5-a1da-4cab29de5933">
+      <Position X="272" Y="10" Z="119" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="a2e2205d-1647-4d71-858d-80f195cb1b47">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="f2842149-6305-4ebb-9d15-acfddf30d3d2">
+      <Position X="272" Y="11" Z="119" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="28" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 28" Address="66" Key="10c8ffd4-23a9-4100-bf88-76cbf7a9d2cc" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="Turntable" Key="22c610c9-d232-42f4-9f19-065bff8b6c62">
+      <Position X="262" Y="5" Z="202" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="5" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Turntable_OM_Monostable_NAME">
+      <GroupIO Description="roll">
+        <BinaryOutput Name="Turntable 5 Roll (+)" Address="12" Key="a46ad7df-f4ae-44c6-8eaa-9d4342d825ba" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="reverse">
+        <BinaryOutput Name="Turntable 5 Roll (-)" Address="56" Key="7280c93c-64c6-4a14-a399-b29f75efad20" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="turn">
+        <BinaryOutput Name="Turntable 5 Turn" Address="57" Key="ef29423d-84c5-467d-b7ba-1024eaaaf76e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch0">
+        <BinaryInput Name="Turntable 5 (Limit 0)" Address="67" Key="7ade51ba-a249-456b-934c-f5fed43deaf0" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="limitSwitch90">
+        <BinaryInput Name="Turntable 5 (Limit 90)" Address="68" Key="bee7fc94-61b3-4289-ae59-6db1ff41710f" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="frontLimit">
+        <BinaryInput Name="Turntable 5 (Front Limit)" Address="69" Key="2decef90-5cd6-44dc-a006-bfc3f5cc4758" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+      <GroupIO Description="backLimit">
+        <BinaryInput Name="Turntable 5 (Back Limit)" Address="70" Key="9c682485-72ca-4ed5-8e08-ee245083beb5" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="c0b166a0-57ea-462a-bef6-038493086435">
+      <Position X="251" Y="8" Z="197" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="29" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 29" Address="71" Key="d756229f-7dd1-4cbb-a27e-4e3458af046f" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="MetalCorner" Key="9c6cfff3-63c3-4dd9-b877-d5928f3d2cfe">
+      <Position X="251" Y="7" Z="197" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="-1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="RollerConveyor2M" Key="45f4008e-f2ce-46aa-b7e1-eb8b3c2125da">
+      <Position X="246" Y="5" Z="202" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="6" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Roller Conveyor (2m) 6" Address="58" Key="004eee56-ae61-403c-bddb-8f1d9a00409c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="Remover" Key="9740ce22-fd88-42cd-adad-b589879c130f">
+      <Position X="246" Y="9" Z="202" />
+      <Rotation X="0" Y="-0.7071068" Z="0" W="0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="1" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_Remover_OM_Default_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Remover 1 (Remove)" Address="59" Key="6614eeb2-0507-444b-bc9c-ef1650ee4fb5" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="True" />
+      </GroupIO>
+    </OperatingMode>
+    <Remover>
+      <Bases Pallet="True" SquarePallet="True" StackableBox="True" />
+      <Parts BoxS="True" BoxM="True" BoxL="True" PalletizingBox="True" RawMaterialBlue="True" RawMaterialGreen="True" RawMaterialMetal="True" ProductBaseBlue="True" ProductBaseGreen="True" ProductBaseMetal="True" ProductLidBlue="True" ProductLidGreen="True" ProductLidMetal="True" StackableBox="True" />
+    </Remover>
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="LoadingConveyor" Key="617f39ff-33b7-413d-90bd-4e4c829ae562">
+      <Position X="262" Y="5" Z="190" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="3" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
+      <GroupIO Description="Default">
+        <BinaryOutput Name="Loading Conveyor 3" Address="60" Key="750ad59e-de32-441c-b9bd-566476d9beda" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Encoder Enabled="False" />
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="MetalCorner" Key="42961b82-cc56-463c-9793-61c420ac74d1">
+      <Position X="267" Y="7" Z="186" />
+      <Rotation X="0" Y="0" Z="0" W="-1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="37acbc48-e34b-428e-b935-486b53f48223">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="76c4dd70-2be1-44b7-b796-773925f3a339">
+      <Position X="267" Y="8" Z="186" />
+      <Rotation X="0" Y="-1" Z="0" W="0" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="30" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 30" Address="72" Key="c4b343f6-50fa-4af5-8471-8cda1c5ab516" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Object Locked="False" GroupKey="00000000-0000-0000-0000-000000000000">
+    <Proxy PrefabName="FreeRoller" Key="ecfec7bc-ff4d-4106-8d60-570af26a9df1">
+      <Position X="392" Y="5" Z="140" />
+      <Rotation X="0" Y="0.7071068" Z="0" W="-0.7071068" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="-1" Y="0" Z="0" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="0" Y="0" Z="1" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" />
+  </Object>
+  <Object Locked="False" GroupKey="ecf17724-177a-4547-bbcd-a31160a5fe1a">
+    <Proxy PrefabName="MetalCorner" Key="4abd8099-6235-413d-be2c-c8d013288ba5">
+      <Position X="351" Y="6" Z="183" />
+      <Rotation X="0" Y="0" Z="0" W="1" />
+      <FineRotation>0</FineRotation>
+      <FinePosition>0</FinePosition>
+      <Forward X="0" Y="0" Z="1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="-1" CurrentOperatingMode="0" Color="7" />
+  </Object>
+  <Object Locked="False" GroupKey="ecf17724-177a-4547-bbcd-a31160a5fe1a">
+    <Proxy PrefabName="DiffusePhotoelectricSensor" Key="bcb85bf4-54d7-45e2-8add-fe4505b465a0">
+      <Position X="351" Y="7" Z="183" />
+      <Rotation X="0" Y="-0.999971" Z="0" W="-0.007628977" />
+      <FineRotation>-0.8742244</FineRotation>
+      <FinePosition>-0.025</FinePosition>
+      <Forward X="0" Y="0" Z="-1" />
+      <Up X="0" Y="1" Z="0" />
+      <Right X="-1" Y="0" Z="0" />
+    </Proxy>
+    <ComponentIO Index="21" CurrentOperatingMode="0" />
+    <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
+      <GroupIO Description="Default">
+        <BinaryInput Name="Diffuse Sensor 21" Address="51" Key="450a8956-5da8-45e6-9234-0787aa08c2fa" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
+      </GroupIO>
+    </OperatingMode>
+    <Sensor Range="0.8" />
+  </Object>
+  <Instructor Password="" LockCurrentParts="False" RunModeOnly="False" HideFailures="False" />
+  <Drivers CurrentDriver="8192" RunInputKey="c9b957fa-5156-4102-b8eb-cd1b6a49b4cd" PauseInputKey="8d6f7cc6-96fe-43b8-8559-ed7e4bfd4982" ResetInputKey="0aa051bc-163c-40df-96bd-0eabd16378d2" TimeScaleInputKey="e6ca5319-9abf-4160-94c3-4bc850fb8f9b" RunOutputKey="db86e2d9-d097-4d73-b28b-5a30eb3d36a9" PauseOutputKey="48a5ac4e-2db4-4246-a23c-354c0443e2e0" ResetOutputKey="24bc3813-3761-483c-a052-5453d5c3d763" CameraIndexOutputKey="8ff72cdb-3d06-4e36-90a6-ba0e11a9bc64">
+    <Advantech4750>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="0" NumericOutputCount="0" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
+      <Properties BoardCount="1">
+        <Board InvertBitInputs="False" InvertBitOutputs="False" />
+      </Properties>
+    </Advantech4750>
+    <Advantech4704>
+      <PointIOCount BitInputCount="8" BitOutputCount="8" FloatInputCount="2" FloatOutputCount="8" IntInputCount="0" IntOutputCount="0" NumericInputCount="0" NumericOutputCount="0" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
+      <Properties BoardCount="1">
+        <Board InvertBitInputs="False" InvertBitOutputs="False" />
+      </Properties>
+    </Advantech4704>
+    <AllenBradleyLogix5000>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="4" FloatOutputCount="4" IntInputCount="4" IntOutputCount="4" NumericInputCount="0" NumericOutputCount="0" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
+      <Properties BitInputPrefix="BOOL_IN_" BitOutputPrefix="BOOL_OUT_" FloatInputPrefix="FLOAT_IN_" FloatOutputPrefix="FLOAT_OUT_" IntInputPrefix="INT_IN_" IntOutputPrefix="INT_OUT_" />
+    </AllenBradleyLogix5000>
+    <AllenBradleyMicro800>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="4" FloatOutputCount="4" IntInputCount="4" IntOutputCount="4" NumericInputCount="0" NumericOutputCount="0" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
+      <Properties BitInputPrefix="BOOL_IN_" BitOutputPrefix="BOOL_OUT_" FloatInputPrefix="FLOAT_IN_" FloatOutputPrefix="FLOAT_OUT_" IntInputPrefix="INT_IN_" IntOutputPrefix="INT_OUT_" />
+    </AllenBradleyMicro800>
+    <AllenBradleyMicroLogix>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="4" FloatOutputCount="4" IntInputCount="4" IntOutputCount="4" NumericInputCount="0" NumericOutputCount="0" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="4" IntInputOffset="0" IntOutputOffset="4" NumericInputOffset="0" NumericOutputOffset="0" />
+      <Properties BitInputPrefix="B3:" BitOutputPrefix="O:0." FloatInputPrefix="F8:" FloatOutputPrefix="F8:" IntInputPrefix="N7:" IntOutputPrefix="N7:" />
+    </AllenBradleyMicroLogix>
+    <AllenBradleySLC5>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="4" FloatOutputCount="4" IntInputCount="4" IntOutputCount="4" NumericInputCount="0" NumericOutputCount="0" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="4" IntInputOffset="0" IntOutputOffset="4" NumericInputOffset="0" NumericOutputOffset="0" />
+      <Properties BitInputPrefix="B3:" BitOutputPrefix="O:2." FloatInputPrefix="F8:" FloatOutputPrefix="F8:" IntInputPrefix="N7:" IntOutputPrefix="N7:" />
+    </AllenBradleySLC5>
+    <Automgen>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="8" NumericOutputCount="8" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="200" NumericOutputOffset="300" />
+      <Properties ScaleFactor="100" />
+    </Automgen>
+    <ControlIO />
+    <MHJ>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="8" NumericOutputCount="8" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="100" NumericOutputOffset="100" />
+    </MHJ>
+    <ModbusTCPClient>
+      <PointIOCount BitInputCount="10" BitOutputCount="20" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="4" NumericOutputCount="4" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
+      <BitInput0 PointIOKey="76a86a54-7f93-4803-9a91-e9a7e955d75e" />
+      <BitInput1 PointIOKey="5acf196d-9fb3-4e45-b4fd-096ae7251587" />
+      <BitInput2 PointIOKey="b0af5385-b458-48da-8e5c-11a8780a07e4" />
+      <BitInput3 PointIOKey="5fce9d34-da83-4871-906b-6b3aec04eb77" />
+      <BitInput4 PointIOKey="55e09f76-4ff0-4811-86aa-7f34e9a06f57" />
+      <BitInput5 PointIOKey="b1c7f2a6-3cdd-43f8-8a0f-6583b37b725c" />
+      <BitInput7 PointIOKey="0df62dba-2085-4991-a83c-2eb295589a21" />
+      <BitOutput0 PointIOKey="f7763868-2698-4c68-90d7-199afe4bc244" />
+      <BitOutput1 PointIOKey="3e523ee8-af04-4f39-b132-26f736d4bf7b" />
+      <BitOutput2 PointIOKey="36492af5-d6a1-4865-aed8-b6aefc2514df" />
+      <BitOutput3 PointIOKey="acb7fcbd-4bdc-4ec0-b86c-6e2458da21f7" />
+      <BitOutput5 PointIOKey="c5a16802-7ac5-4f03-86f0-3597802ad8fa" />
+      <BitOutput6 PointIOKey="89015430-2bcf-4d4c-b325-c792b8b0cfba" />
+      <BitOutput7 PointIOKey="7b708d84-49b1-4458-a93c-3ac09b6d2112" />
+      <BitOutput8 PointIOKey="e7971c93-224f-49ab-9638-49b2294436a0" />
+      <BitOutput18 PointIOKey="c93f3ccf-b30f-4883-8f7a-7e1b73d9dd19" />
+      <BitOutput19 PointIOKey="3979413c-290f-4b2e-bd1a-379b774ae2de" />
+      <NumericInput0 PointIOKey="3632a098-3787-4e28-9583-cbb0e0efa1c7" />
+      <Properties ReadCoils="False" ReadHoldingRegisters="False" ScaleFactor="100" />
+    </ModbusTCPClient>
+    <ModbusTCPServer>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="8" NumericOutputCount="8" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
+      <Properties ReadInputDiscretes="False" WriteCoils="False" ReadInputRegisters="False" WriteHoldingRegisters="False" ScaleFactor="100" />
+    </ModbusTCPServer>
+    <OPCClientDA>
+      <Server Url="" Name="" ItemCount="0" MaxItemCount="32" StartsWithFilter="" ContainsFilter="" />
+    </OPCClientDA>
+    <SiemensLOGOTCP>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="8" NumericOutputCount="2" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="200" NumericOutputOffset="0" />
+      <LOGOProperties WriteDiscreteToVM="False" WriteNumericToVM="False" ScaleFactor="100" />
+    </SiemensLOGOTCP>
+    <SiemensS7300S7400TCP>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="8" NumericOutputCount="3" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="200" NumericOutputOffset="4" />
+      <S7Properties UseWords="False" />
+      <S7-200Properties WriteDiscreteToVM="True" WriteNumericToVM="True" />
+    </SiemensS7300S7400TCP>
+    <SiemensS71200S71500TCP>
+      <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="8" NumericOutputCount="8" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="100" NumericOutputOffset="100" />
+      <S7Properties UseWords="False" />
+    </SiemensS71200S71500TCP>
+    <SiemensS7PLCSIM>
+      <PointIOCount BitInputCount="128" BitOutputCount="128" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="8" NumericOutputCount="8" />
+      <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="30" NumericOutputOffset="30" />
+      <BitInput0 PointIOKey="76a86a54-7f93-4803-9a91-e9a7e955d75e" />
+      <BitInput1 PointIOKey="5acf196d-9fb3-4e45-b4fd-096ae7251587" />
+      <BitInput2 PointIOKey="b0af5385-b458-48da-8e5c-11a8780a07e4" />
+      <BitInput9 PointIOKey="55e09f76-4ff0-4811-86aa-7f34e9a06f57" />
+      <BitInput10 PointIOKey="b1c7f2a6-3cdd-43f8-8a0f-6583b37b725c" />
+      <BitInput12 PointIOKey="0df62dba-2085-4991-a83c-2eb295589a21" />
+      <BitInput13 PointIOKey="5fce9d34-da83-4871-906b-6b3aec04eb77" />
+      <BitInput16 PointIOKey="d3fe9ecf-68c8-4cfb-a855-76d27c388a98" />
+      <BitInput17 PointIOKey="1078b054-799d-44d6-9d98-4297f9bb9cf6" />
+      <BitInput18 PointIOKey="f805a3f0-b2c3-4706-869d-14320997464a" />
+      <BitInput19 PointIOKey="948f00c1-3149-4abb-89f7-657e25186c82" />
+      <BitInput20 PointIOKey="e3cdfd75-e575-4642-9e83-26f4e506ee36" />
+      <BitInput21 PointIOKey="cb3dec77-ed7b-481f-bb02-07d0c3e6081a" />
+      <BitInput22 PointIOKey="2908084c-1335-4418-92ad-3989fdca344f" />
+      <BitInput23 PointIOKey="8bb03026-93dc-4839-9812-2e575c0cf938" />
+      <BitInput24 PointIOKey="6748b5b6-1a46-46c2-aefb-bfa0e075349a" />
+      <BitInput25 PointIOKey="202b91ef-5451-44a2-a288-91a1fa24832e" />
+      <BitInput26 PointIOKey="09f81ede-ae5d-49b1-a0f5-57e4d3c0444f" />
+      <BitInput27 PointIOKey="a910af35-d0b0-4f94-8172-d640f68554ab" />
+      <BitInput28 PointIOKey="15b6d010-2a15-4fa3-8baf-d19203955764" />
+      <BitInput64 PointIOKey="70a77f0a-f1c5-419b-b962-ff4a92f926d7" />
+      <BitInput65 PointIOKey="12a8b16f-17a2-46b0-93a6-e8d3fae2ebfc" />
+      <BitInput66 PointIOKey="239398df-4782-48ae-aff5-9371ead20b11" />
+      <BitInput67 PointIOKey="5654f745-33cf-44ed-acff-fa79335e41e9" />
+      <BitInput68 PointIOKey="f60b9191-568f-4113-b2f3-d6bad4d31911" />
+      <BitInput72 PointIOKey="2ea295d0-d686-4d16-8abe-8f1b8c909ee9" />
+      <BitInput73 PointIOKey="d7c0cb74-4c49-4ce0-b62c-2edb20247a55" />
+      <BitInput74 PointIOKey="1e323f39-51dd-4f39-aa7f-3c1bd0d255e0" />
+      <BitInput75 PointIOKey="f8851226-3469-4a2d-9180-74171110e672" />
+      <BitInput76 PointIOKey="3a392b5b-8d63-4090-a402-1d47a12d7aa3" />
+      <BitInput77 PointIOKey="710e158c-e5e8-4b3d-950d-b586a50795a3" />
+      <BitOutput0 PointIOKey="c93f3ccf-b30f-4883-8f7a-7e1b73d9dd19" />
+      <BitOutput1 PointIOKey="3979413c-290f-4b2e-bd1a-379b774ae2de" />
+      <BitOutput8 PointIOKey="c5b39e33-5c3a-46f0-8621-cdb3afcc02e3" />
+      <BitOutput9 PointIOKey="f7763868-2698-4c68-90d7-199afe4bc244" />
+      <BitOutput10 PointIOKey="c5a16802-7ac5-4f03-86f0-3597802ad8fa" />
+      <BitOutput11 PointIOKey="3e523ee8-af04-4f39-b132-26f736d4bf7b" />
+      <BitOutput12 PointIOKey="89015430-2bcf-4d4c-b325-c792b8b0cfba" />
+      <BitOutput13 PointIOKey="7b708d84-49b1-4458-a93c-3ac09b6d2112" />
+      <BitOutput14 PointIOKey="e7971c93-224f-49ab-9638-49b2294436a0" />
+      <BitOutput16 PointIOKey="acb7fcbd-4bdc-4ec0-b86c-6e2458da21f7" />
+      <BitOutput17 PointIOKey="3452c21e-4f94-4834-a182-ef83ddc0269c" />
+      <BitOutput18 PointIOKey="64e8d8d3-7351-4e6a-8ca2-6c9e6d9b79eb" />
+      <BitOutput19 PointIOKey="9762c728-cce9-4d5f-a4f6-fea9c841f355" />
+      <BitOutput20 PointIOKey="2288c4c5-b832-4e79-b67d-a4ae3f303d59" />
+      <BitOutput21 PointIOKey="b2fed19a-26e7-4885-b63c-ce1223dbaf81" />
+      <BitOutput22 PointIOKey="8924a505-4558-430f-9b0b-70b1ace88c11" />
+      <BitOutput64 PointIOKey="7f2cfe83-dce7-406e-9ed4-dff07f69142c" />
+      <BitOutput65 PointIOKey="701653cd-08eb-4312-8fbb-f70c6f5baa1f" />
+      <BitOutput66 PointIOKey="8c4a0108-2631-4cef-b7a7-0253c90c311d" />
+      <BitOutput72 PointIOKey="766369d1-cb8d-4c9b-8930-af26488c36f8" />
+      <BitOutput73 PointIOKey="17085df3-da12-430f-8c1a-cb82fa115f94" />
+      <BitOutput74 PointIOKey="83265a1c-c579-4e12-825c-60d6d15e1db7" />
+      <BitOutput75 PointIOKey="3a70d4d5-ab38-47e1-b892-77fea647628b" />
+      <BitOutput76 PointIOKey="dc924a86-1d9f-4d2f-b22a-7fc09fff36ba" />
+      <NumericInput0 PointIOKey="3632a098-3787-4e28-9583-cbb0e0efa1c7" />
+      <NumericInput1 PointIOKey="b9aec028-7f28-484e-97f5-6d2712d0febf" />
+      <NumericOutput0 PointIOKey="ee27a42d-c261-4341-aa98-1170168ba66d" />
+      <Properties UseWords="False" InstanceName="factoryio" />
+    </SiemensS7PLCSIM>
+  </Drivers>
+  <Screenshot Data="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" />
+</FactoryIO>

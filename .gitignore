@@ -1,0 +1,29 @@
+# ---- TIA Portal: open project folder (only the .zap20 archive is versioned) ----
+*.ap20
+*.ap19
+*.ap18
+IM/
+System/
+UserFiles/
+XRef/
+Logs/
+AdditionalFiles/
+TMP/
+*.tmp
+*.bak
+
+# ---- Factory I/O ----
+*.factoryio.bak
+
+# ---- CODESYS ----
+*.opt
+*.~u
+*.bootinfo
+*.compileinfo
+
+# ---- OS / editors ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+__pycache__/
