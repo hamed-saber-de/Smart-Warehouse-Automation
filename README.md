@@ -33,9 +33,9 @@ Das Projekt entsteht neben meinem Master in Automatisierungstechnik. Ziel ist ei
 
 | Video | Inhalt |
 |---|---|
-| `videos/weight_sorting_demo.mp4` | Erste Version: Gewichtsklassifizierung (CODESYS) |
-| `videos/storage_demo.mp4` | Einlagern: Waage → Sortierung → Linie 1 → Drehtisch → RBG → Regalfach |
-| `videos/retrieval_demo.mp4` | Auslagern: Auftrag → RBG → Auslagerstrecke |
+| [weight-sorting.mp4](videos/weight-sorting.mp4) | Erste Version: Gewichtsklassifizierung (CODESYS) |
+| [storage-demo.mp4](videos/storage-demo.mp4) | Einlagern: Waage → Sortierung → Linie 1 → Drehtisch → RBG → Regalfach |
+| [retrieval-demo.mp4](videos/retrieval-demo.mp4) | Auslagern: Auftrag → RBG → Auslagerstrecke |
 
 ![Factory I/O](images/factory_io_overview.png)
 
