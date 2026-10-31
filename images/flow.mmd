@@ -1,0 +1,15 @@
+flowchart TB
+  E["Emitter"] --> W["Waage<br/>Gewicht · Klasse · ID"]
+  W --> K{"Kettenförderer<br/>Sortierung"}
+  K -- "Klasse 1 – leicht" --> L1["Linie 1<br/>6 Zonen · Höhe · FIFO"]
+  K -- "Klasse 2 – mittel" --> L2["Linie 2<br/>5 Zonen · Höhe · FIFO"]
+  K -- "Klasse 3 – schwer" --> L3["Linie 3<br/>6 Zonen · Höhe · FIFO"]
+  L1 --> R1["Drehtisch → RBG 0"]
+  L2 --> R2["Drehtisch → RBG 1"]
+  L3 --> R3["Drehtisch → RBG 2"]
+  R1 <--> H1[("Regal 1<br/>54 Fächer")]
+  R2 <--> H2[("Regal 2<br/>54 Fächer")]
+  R3 <--> H3[("Regal 3<br/>54 Fächer")]
+  R1 -- "Auslagern" --> O1["Auslagerstrecke 1"]
+  R2 -- "Auslagern" --> O2["Auslagerstrecke 2"]
+  R3 -- "Auslagern" --> O3["Auslagerstrecke 3"]
