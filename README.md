@@ -1,9 +1,11 @@
 # Smart Warehouse Automation
 
-> **Projektstatus:** In Entwicklung – drei Linien laufen vollständig: Einlagern, Zonensteuerung und Auslagern. Als Nächstes: RFID-Identifikation und HMI.
+> **Projektstatus:** In Entwicklung – drei Linien laufen vollständig: Einlagern, Zonensteuerung und Auslagern. **Neu:** echte CPU 1212C mit Raspberry Pi über Modbus TCP und RFID-Badge-Login. Als Nächstes: HMI (WinCC) mit Bedienrechten aus dem Badge-Login.
 
 Automatisiertes Hochregallager, simuliert in **Factory I/O** und gesteuert von einer **Siemens S7-1200** (TIA Portal V20, SCL, S7-PLCSIM).
 Pakete werden gewogen, nach Gewichtsklasse auf **drei Linien** verteilt, mit einer eindeutigen ID verfolgt und in der Höhe vermessen. Jede Linie ist als **staudruckloser Stauförderer** mit Zonensteuerung aufgebaut. Am Ende jeder Linie lagert ein eigenes Regalbediengerät (RBG) die Pakete automatisch ein und auf Anforderung wieder aus.
+
+Zusätzlich läuft das Programm auf einer **echten CPU 1212C DC/DC/DC**. Ein **Raspberry Pi** ist per **Modbus TCP** angebunden und meldet Mitarbeiter per **RFID-Karte** an der Anlage an. Die SPS prüft die Karte und liefert die Berechtigungsstufe für das HMI.
 
 Das Projekt entsteht neben meinem Master in Automatisierungstechnik. Ziel ist eine Steuerung, die so strukturiert ist, wie man sie auch in einer echten Anlage erwarten würde: modular, nachvollziehbar und mit sauberer Fehlerbehandlung.
 
@@ -24,7 +26,7 @@ Das Projekt entsteht neben meinem Master in Automatisierungstechnik. Ziel ist ei
 - [I/O-Belegung](#io-belegung)
 - [Projekt starten](#projekt-starten)
 - [Repository-Struktur](#repository-struktur)
-- [Raspberry Pi, OPC UA und Barcode – warum pausiert](#raspberry-pi-opc-ua-und-barcode--warum-pausiert)
+- [Raspberry Pi und Badge-Login (Modbus TCP)](#raspberry-pi-und-badge-login-modbus-tcp)
 - [Lessons Learned](#lessons-learned)
 - [Roadmap](#roadmap)
 - [Projekthistorie](#projekthistorie)
@@ -48,11 +50,13 @@ Das Projekt entsteht neben meinem Master in Automatisierungstechnik. Ziel ist ei
 
 | Bereich | Eingesetzt |
 |---|---|
-| Steuerung | Siemens S7-1200, CPU 1211C DC/DC/DC |
-| Engineering | TIA Portal V20, SCL (Structured Control Language) |
+| Steuerung | Siemens S7-1200, CPU 1212C DC/DC/DC (Firmware V4.4) – echte Hardware und PLCSIM |
+| Engineering | TIA Portal V20, SCL (Structured Control Language), LAD |
 | Simulation | S7-PLCSIM V20, Factory I/O 2.5 (Treiber: Siemens S7-PLCSIM) |
+| Kommunikation | Modbus TCP: `MB_SERVER` auf der CPU, Raspberry Pi als Client |
+| Edge-Gerät | Raspberry Pi, Python 3 (pymodbus, evdev), USB-RFID-Leser |
 | HMI | WinCC Comfort, TP700 Comfort (in Arbeit, Runtime-Simulation) |
-| Vorgängerversion | CODESYS (Structured Text), Kopplung zu Factory I/O über Modbus TCP |
+| Vorgängerversion | CODESYS (Structured Text), Kopplung zu Factory I/O über Modbus TCP (nur noch im Git-Verlauf) |
 
 ---
 
@@ -116,10 +120,12 @@ Factory I/O  →  Variablentabellen (IO_...)  →  FB + Instanz-DB  →  Global-
 |---|---|---|
 | Variablentabellen | `IO_Plant`, `IO_Line_1..3`, `IO_Crane_0..2`, `IO_Outfeed_1..3` | Ein Name pro Adresse |
 | Instanz-DB | Schritt, FIFO, Timer, Zonen | Gedächtnis einer Station |
-| `HMI` | `Cmd` / `Sts` / `Par` / `Alm` je Station | Einzige Schnittstelle zum HMI |
+| `HMI` | `Cmd` / `Sts` / `Par` / `Alm` je Station, `Badge` (Login) | Einzige Schnittstelle zum HMI |
 | `Plant` | Start, Stopp, Not-Halt OK, `Line1..3_Free` | Anlagenweite Signale |
 | `Track` | Mailboxen zwischen Stationen | Datensatz + Valid-Flag |
 | `Warehouse` (remanent) | `Cell[1..3, 1..54]` | Lagerspeicher je Linie |
+| `DB_Modbus` (nicht optimiert) | `Holding_Reg[0..19]`, Verbindung, Diagnose | Einzige Schnittstelle zum Raspberry Pi |
+| `Badge_Users` (remanent) | `User[1..10]`: Kartennummer, Name, Stufe, Freigabe | Benutzertabelle |
 
 ### Bausteine
 
@@ -133,6 +139,8 @@ Factory I/O  →  Variablentabellen (IO_...)  →  FB + Instanz-DB  →  Global-
 | `Outfeed`, `Outfeed_2`, `Outfeed_3` | FB | Auslagerstrecke: Förderer → Drehtisch → Abförderer |
 | `Find_Free_Cell` | FC | Lagerplatzvergabe nach Gewicht und Höhe (Score) |
 | `Find_Cell_By_ID` | FC | Sucht das Fach zu einer Paket-ID |
+| `MB_SERVER` | System-FB | Modbus-TCP-Server (Port 502) für den Raspberry Pi |
+| `Pi_Link` | FB | Heartbeat-Überwachung des Pi, Badge-Login/Logout, Anlernen neuer Karten |
 
 ### Materialverfolgung
 
@@ -260,6 +268,8 @@ Ist die bevorzugte Reihe voll, wird abwechselnd eine Reihe tiefer und eine höhe
 | 5 | – | Linie zu lange voll (Warnung) | – | – |
 | 6 | – | Drehtisch-Timeout | – | – |
 
+Badge-Login (`HMI.Badge.Alm`): Bit 0 = Raspberry Pi offline (kein Heartbeat seit 3 s), Bit 1 = unbekannte oder gesperrte Karte.
+
 ---
 
 ## I/O-Belegung
@@ -277,6 +287,8 @@ Factory I/O, Treiber **Siemens S7-PLCSIM**, Modell S7-1200, Bool In/Out 128, num
 
 ## Projekt starten
 
+**Simulation (Lager mit Factory I/O)**
+
 1. TIA-Archiv aus `tia-portal/` dearchivieren (*Project → Retrieve*).
 2. PLC_1 übersetzen und in PLCSIM laden. PLCSIM auf **RUN**.
 3. Szene aus `factory-io/` öffnen, Treiber **Siemens S7-PLCSIM** wählen, verbinden.
@@ -285,15 +297,29 @@ Factory I/O, Treiber **Siemens S7-PLCSIM**, Modell S7-1200, Bool In/Out 128, num
 
 > Hinweis: Factory I/O kann Signale selbst forcen (Ausrufezeichen im Treiberfenster). Ein dort geforcter Wert überschreibt die SPS.
 
+**Echte CPU + Raspberry Pi (Badge-Login)**
+
+1. PLC_1 in die echte CPU 1212C laden (IP 192.168.0.1). PC, CPU und Pi hängen am selben Switch.
+2. Auf dem Pi: `pip install pymodbus --break-system-packages`, dann `python3 raspberry-pi/rfid/rfid_modbus.py`.
+3. In TIA Portal (Beobachtungstabelle): `"MB_SERVER".Connected = TRUE`, `"HMI".Badge.Sts.Pi_Online = TRUE`.
+4. Karte zeigen, anlernen und anmelden – siehe [raspberry-pi/rfid/README.md](raspberry-pi/rfid/README.md).
+
 ---
 
 ## Repository-Struktur
 
 ```text
 smart-warehouse-automation/
-├── tia-portal/        # TIA-Projektarchiv (.zap20), später SCL-Quellen und Variablentabellen
-├── factory-io/        # Factory-I/O-Szene
-├── codesys/           # Vorgängerversion (CODESYS, Modbus TCP)
+├── tia-portal/
+│   ├── Smart_Warehouse.zap20   # TIA-Projektarchiv
+│   └── sources/                # SCL-Quellen je Ordner (00_Common … 90_Test) + PLC_data_types.udt
+├── factory-io/                 # Factory-I/O-Szene
+├── raspberry-pi/
+│   ├── pi_modbus_test.py       # Verbindungstest: Heartbeat Pi <-> SPS
+│   ├── rfid/                   # Badge-Login: USB-RFID-Leser -> SPS
+│   └── camera/                 # geplant: Barcode -> Auslagern
+├── docs/
+│   └── modbus-register-map.md  # Register-Belegung, Handshake, Diagnose
 ├── images/
 ├── videos/
 ├── README.md
@@ -303,14 +329,36 @@ smart-warehouse-automation/
 
 ---
 
-## Raspberry Pi, OPC UA und Barcode – warum pausiert
+## Raspberry Pi und Badge-Login (Modbus TCP)
 
-Geplant war, einen Raspberry Pi per **OPC UA** anzubinden (Barcode per Kamera, RFID-Benutzerrechte).
+Das normale S7-PLCSIM hat keine Netzwerkschnittstelle nach außen, und PLCSIM Advanced unterstützt nur S7-1500. Deshalb läuft die Anbindung an den Raspberry Pi auf einer **echten CPU 1212C**.
 
-- Das normale **S7-PLCSIM** kommuniziert nur mit TIA Portal und WinCC und stellt keine Netzwerkschnittstelle nach außen bereit.
-- **S7-PLCSIM Advanced** bietet externe Kommunikation, unterstützt aber nur **S7-1500** und erfordert eine eigene Lizenz.
+```mermaid
+flowchart LR
+  C["RFID-Karte"] --> R["USB-Leser"]
+  R --> P["Raspberry Pi<br/>rfid_modbus.py"]
+  P -- "Modbus TCP<br/>Register 10..13" --> S["CPU 1212C<br/>MB_SERVER"]
+  S -- "Register 0..3<br/>Ack · Ergebnis · Stufe" --> P
+  S --> F["FB Pi_Link<br/>Benutzertabelle"]
+  F --> H["HMI.Badge<br/>Login · Stufe · Name"]
+  H --> W["WinCC<br/>Bedienrechte"]
+```
 
-Stattdessen wird als Nächstes die Paketidentifikation mit dem **RFID-Reader in Factory I/O** direkt in der SPS umgesetzt. Ein Auslagerauftrag ist eine einfache Schnittstelle (`Ret_Cell` / `Ret_ID` / `Ret_Req`); Barcode oder RFID sind später nur weitere Quellen für denselben Auftrag.
+| Register | Richtung | Inhalt |
+|---|---|---|
+| 0 | SPS → Pi | Heartbeat (+1 pro Sekunde) |
+| 1 / 2 / 3 | SPS → Pi | Ack, Ergebnis (Login, Logout, unbekannt, gesperrt), Stufe 0–5 |
+| 10 | Pi → SPS | Heartbeat (+1 pro Sekunde) |
+| 11 / 12 / 13 | Pi → SPS | Karten-Sequenz, Kartennummer High / Low |
+
+- **Regel:** Register 0..9 schreibt nur die SPS, 10..19 nur der Pi.
+- **Handshake:** Der Pi schreibt Sequenz und Kartennummer in **einem** Request. Die SPS antwortet mit Ack = Sequenz, erst dann liest der Pi das Ergebnis.
+- **Heartbeat in beide Richtungen:** Bleibt der Zähler des Pi 3 s stehen, meldet die SPS „Pi offline“. Bleibt der Zähler der SPS stehen, meldet der Pi „PLC not alive“.
+- **Rollen:** 1 Visitor, 2 Operator, 3 Maintenance, 4 Supervisor, 5 Master. Gleiche Karte erneut = Logout, automatischer Logout nach 10 min. Neue Karten werden über `HMI.Badge.Cmd.Teach` angelernt.
+
+Details: [docs/modbus-register-map.md](docs/modbus-register-map.md) · [raspberry-pi/](raspberry-pi/)
+
+Ein Auslagerauftrag bleibt eine einfache Schnittstelle (`Ret_Cell` / `Ret_ID` / `Ret_Req`). Der geplante Barcode-Scanner am Pi wird nur eine weitere Quelle für denselben Auftrag – mit Freigabe erst ab Stufe Operator.
 
 ---
 
@@ -326,6 +374,10 @@ Stattdessen wird als Nächstes die Paketidentifikation mit dem **RFID-Reader in 
 - **Ein Förderer = ein Antrieb:** Auf einem langen Förderer kann man Pakete nicht einzeln anhalten. Deshalb 2-m-Zonen.
 - **Remanente Daten überleben einen Download:** Simulation und Lagerspeicher müssen gemeinsam zurückgesetzt werden.
 - **Jeder neue FB braucht einen Aufruf in OB1** – sonst läuft er nie.
+- **Kommunikationsbausteine melden nur einen Zyklus lang:** `NDR`, `DR` und `ERROR` von `MB_SERVER` sind in der Beobachtungstabelle nie zu sehen. Zähler und ein gespeicherter Fehlercode machen sie sichtbar.
+- **Nicht jeder Fehlercode ist ein Fehler:** 16#80C5 heißt nur, dass der Client die Verbindung geschlossen hat.
+- **Eine Register-Tabelle zuerst:** Wer welches Register schreibt, wird vor dem Code festgelegt (0..9 SPS, 10..19 Pi).
+- **Simulation ist schneller als Hardware:** In PLCSIM unauffällig, auf der echten 1212C braucht das Gesamtprogramm rund 155 ms pro Zyklus (Grenze 150 ms). Die Optimierung ist der nächste Schritt.
 
 ---
 
@@ -335,10 +387,13 @@ Stattdessen wird als Nächstes die Paketidentifikation mit dem **RFID-Reader in 
 - [x] Drei Linien mit Zonensteuerung (FB `Zone`), Höhenmessung, FIFO, Drehtisch
 - [x] Drei RBG: Einlagern mit Score-basierter Lagerplatzvergabe
 - [x] Remanenter Lagerspeicher, Auslagern per Fachnummer oder ID, drei Auslagerstrecken
+- [x] Echte CPU 1212C, Modbus TCP zum Raspberry Pi mit Heartbeat in beide Richtungen
+- [x] RFID-Badge-Login: Kartennummer → Benutzertabelle → Login, Logout, Stufe, Anlernen
+- [ ] HMI (WinCC Comfort): Übersicht, Regalansicht 6 × 9, Auslagern per Klick, Alarme, Bedienrechte aus dem Badge-Login
+- [ ] Zykluszeit auf der echten CPU optimieren
+- [ ] Barcode per Pi-Kamera → Auslagerauftrag (ab Stufe Operator)
 - [ ] RFID-Identifikation der Pakete (Factory I/O RFID-Reader)
-- [ ] HMI (WinCC Comfort): Übersicht, Regalansicht 6 × 9, Auslagern per Klick, Alarme, Benutzerverwaltung
 - [ ] Sicherheitsprogramm (F-CPU) in einer Projektkopie
-- [ ] Raspberry Pi / OPC UA (siehe oben)
 
 ---
 
@@ -349,9 +404,10 @@ Stattdessen wird als Nächstes die Paketidentifikation mit dem **RFID-Reader in 
 | v1 | CODESYS, ST, Modbus TCP zu Factory I/O | Erste Version: Materialfluss und Gewichtsklassifizierung |
 | v2 | TIA Portal V20, SCL, S7-PLCSIM | Neuentwicklung: modulare Struktur, Materialverfolgung, Ein- und Auslagern auf Linie 1 |
 | v3 | TIA Portal V20, SCL, S7-PLCSIM | Drei Linien, Zonensteuerung, drei RBG und Auslagerstrecken |
+| v4 | + echte CPU 1212C, Raspberry Pi, Modbus TCP | Badge-Login per RFID, Heartbeat-Überwachung, Benutzertabelle für WinCC |
 
 ---
 
 ## Hinweis
 
-Dieses Repository dokumentiert den aktuellen Entwicklungsstand. Es handelt sich um ein Simulationsprojekt (Factory I/O + S7-PLCSIM), nicht um eine reale Anlage.
+Dieses Repository dokumentiert den aktuellen Entwicklungsstand. Die Lageranlage ist simuliert (Factory I/O + S7-PLCSIM); CPU 1212C, Raspberry Pi und RFID-Leser sind echte Hardware auf dem Labortisch.

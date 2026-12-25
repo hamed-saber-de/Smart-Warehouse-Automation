@@ -1,0 +1,79 @@
+﻿FUNCTION_BLOCK "Zone"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+// =====================================================================
+//  Smart Warehouse - LINE 2 v2: zone controlled (5 x Roller Conveyor 2m)
+//  Contents: FB Zone (one zone, used 5 times), FB Line_2, FB Crane_1, FB Outfeed_2
+//  Before generating:
+//    - Tag tables IO_Line_2 (v2!), IO_Crane_1, IO_Outfeed_2 imported
+//    - DB "Track": L2_In, L2_In_Valid, C1_In, C1_In_Valid, Out_2, Out_2_Valid, Out_2_Free
+//    - DB "HMI"  : Line_2 : "typeLine_HMI", Crane_1 : "typeCrane_HMI", Outfeed_2 : "typeOutfeed_HMI"
+//  After generating: OB1 -> 3 new networks: Line_2, Crane_1, Outfeed_2
+//  Line 2: DS31 (= "Infeed_Sensor_Exit_Straight") = entry + height start,
+//          light array on zone 1, end sensor of zone 1 = height end.
+//          Crane 1 uses "Warehouse".Cell[2, ..]
+// =====================================================================
+   VAR_INPUT 
+      Run : Bool;   // Automatic mode running
+      Sensor_End : Bool;   // Sensor at the end of this zone
+      Incoming : Bool;   // A package is coming into this zone (previous zone passing / entry sensor)
+      Next_Ready : Bool;   // Next zone (or turntable) can take a package
+      T_Gap : Time;   // Sensor must be free this long = package has completely left (pallet gaps)
+   END_VAR
+
+   VAR_OUTPUT 
+      Motor : Bool;   // Conveyor of this zone
+      Ready : Bool;   // Zone is empty and can take a package
+      Passing : Bool;   // Zone is handing its package over to the next zone
+      Done : Bool;   // Pulse (1 cycle): package has completely left this zone
+   END_VAR
+
+   VAR 
+      Busy : Bool;   // A package is in this zone (coming in, waiting or leaving)
+      Pass : Bool;   // Handover to next zone running
+      T_Free {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // End sensor free long enough
+   END_VAR
+
+
+BEGIN
+	
+	// One zone of a zero pressure accumulation conveyor:
+	// run while the package travels to the end; stop there; pass on only if the next zone is empty.
+	#Done := FALSE;
+	
+	// Zone gets occupied when a package comes in or is already at the end sensor
+	IF #Incoming OR #Sensor_End THEN
+	    #Busy := TRUE;
+	END_IF;
+	
+	// Package waits at the end: hand over when the next zone is ready
+	IF #Run AND #Busy AND #Sensor_End AND #Next_Ready AND NOT #Pass THEN
+	    #Pass := TRUE;
+	END_IF;
+	
+	// Package has completely left (end sensor free for T_Gap) -> zone empty again
+	#T_Free(IN := NOT #Sensor_End,
+	        PT := #T_Gap);
+	IF #Pass AND #T_Free.Q THEN
+	    #Pass := FALSE;
+	    #Busy := FALSE;
+	    #Done := TRUE;
+	END_IF;
+	
+	// Motor: runs unless a package waits at the end without permission
+	#Motor := #Run AND (NOT #Sensor_End OR #Pass);
+	#Ready := NOT #Busy;
+	#Passing := #Pass;
+	
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "Zone_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+NON_RETAIN
+"Zone"
+
+BEGIN
+
+END_DATA_BLOCK
+

@@ -1,0 +1,460 @@
+﻿DATA_BLOCK "HMI"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR 
+      Plant { S7_SetPoint := 'False'} : "typeStation_Cmd";
+      Outfeed : "typeOutfeed_HMI";
+      Crane_0 { S7_SetPoint := 'False'} : "typeCrane_HMI";
+      Infeed : "typeInfeed_HMI";
+      Line_1 : "typeLine_HMI";
+      Line_2 : "typeLine_HMI";
+      Crane_1 : "typeCrane_HMI";
+      Outfeed_2 : "typeOutfeed_HMI";
+      Line_3 : "typeLine_HMI";
+      Crane_2 : "typeCrane_HMI";
+      Outfeed_3 : "typeOutfeed_HMI";
+      Badge : "typeBadge_HMI";   // RFID badge login (Pi link)
+   END_VAR
+
+
+BEGIN
+   Crane_0.Par.T_Lift := T#1S;
+
+END_DATA_BLOCK
+
+DATA_BLOCK "Warehouse"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR RETAIN
+      Cell : Array[1..3, 1..54] of "typeSlot";   // Storage cells [line, cell number]
+      Rows : Int;   // Rows per rack (verify with crane test!)
+      Columns : Int;   // Columns per rack (Rows * Columns <= 54)
+      W_Heavy : Real;   // Net weight >= this -> heavy zone (bottom rows)
+      W_Medium : Real;   // Net weight >= this -> medium zone (middle rows), below -> light zone (top rows)
+      H_Tall : Int;   // Height >= this -> tall package: lowest free row inside its zone
+   END_VAR
+
+
+BEGIN
+   Rows := 6;
+   Columns := 9;
+   W_Heavy := 14.0;
+   W_Medium := 9.0;
+   H_Tall := 5;
+
+END_DATA_BLOCK
+
+FUNCTION "Find_Cell_By_ID" : Int
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Line : Int;   // Line / crane number 1..3
+      ID : DInt;   // Package ID to search
+   END_VAR
+
+   VAR_TEMP 
+      c : Int;   // Cell index
+   END_VAR
+
+
+BEGIN
+	
+	// Result 0 = ID not found in warehouse
+	#Find_Cell_By_ID := 0;
+	IF #Line < 1 OR #Line > 3 OR #ID <= 0 THEN
+	    RETURN;
+	END_IF;
+	
+	FOR #c := 1 TO 54 DO
+	    IF "Warehouse".Cell[#Line, #c].Status = 2 AND "Warehouse".Cell[#Line, #c].ID = #ID THEN
+	        #Find_Cell_By_ID := #c;
+	        RETURN;
+	    END_IF;
+	END_FOR;
+	
+END_FUNCTION
+
+FUNCTION "Find_Free_Cell" : Int
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.3
+// =====================================================================
+//  Smart Warehouse - FC Find_Free_Cell v3: score based slotting
+//
+//  Every package gets a SCORE 0..1 inside its own line:
+//     Score = 0.6 * weight score + 0.4 * height score
+//     weight score: position of the weight inside the weight range of this line
+//                   line 1: 0 .. Limit_Light, line 2: Limit_Light .. Limit_Medium,
+//                   line 3: Limit_Medium .. W_MAX
+//     height score: beams / H_MAX
+//  Score 1 (heaviest / tallest) -> bottom row, score 0 (lightest / shortest) -> top row.
+//  If the preferred row is full: try one row lower, one higher, two lower, two higher ...
+//  Inside a row: nearest column first. Cell numbering: row by row, 1..9 = bottom row.
+//  Generate from source -> overwrite FC Find_Free_Cell (Yes).
+// =====================================================================
+   VAR_INPUT 
+      Line : Int;   // Line / crane number 1..3
+      Weight : Real;   // Net weight of package in kg
+      Height : Int;   // Height of package in light array beams
+   END_VAR
+
+   VAR_TEMP 
+      W_Min : Real;   // Lowest weight of this line's weight class
+      W_Max : Real;   // Highest weight of this line's weight class
+      Ws : Real;   // Weight score 0..1
+      Hs : Real;   // Height score 0..1
+      Score : Real;   // Combined score 0..1 (1 = heavy and tall)
+      Pref : Int;   // Preferred row (1 = bottom)
+      k : Int;   // Search counter
+      d : Int;   // Distance from preferred row
+      Row : Int;   // Row currently checked
+      Col : Int;   // Column currently checked
+      Cell : Int;   // Cell number currently checked
+   END_VAR
+
+   VAR CONSTANT 
+      W_HEAVY_MAX : Real := 30.0;   // Upper end of the heavy class in kg (line 3)
+      H_MAX : Real := 4.0;   // Height in beams that counts as "very tall"
+      GAIN_W : Real := 0.6;   // Share of weight in the score (rest = height)
+   END_VAR
+
+
+BEGIN
+	
+	// Result 0 = no free cell found (warehouse full)
+	#Find_Free_Cell := 0;
+	IF #Line < 1 OR #Line > 3 OR "Warehouse".Rows < 1 OR "Warehouse".Columns < 1 THEN
+	    RETURN;
+	END_IF;
+	
+	REGION 1 - Weight range of this line (same limits as the infeed sorting)
+	    CASE #Line OF
+	        1:
+	            #W_Min := 0.0;
+	            #W_Max := "HMI".Infeed.Par.Limit_Light;
+	        2:
+	            #W_Min := "HMI".Infeed.Par.Limit_Light;
+	            #W_Max := "HMI".Infeed.Par.Limit_Medium;
+	        ELSE
+	            #W_Min := "HMI".Infeed.Par.Limit_Medium;
+	            #W_Max := #W_HEAVY_MAX;
+	    END_CASE;
+	END_REGION
+	
+	REGION 2 - Score 0..1 (1 = heavy and tall -> low in the rack)
+	    IF #W_Max > #W_Min THEN
+	        #Ws := (#Weight - #W_Min) / (#W_Max - #W_Min);
+	    ELSE
+	        #Ws := 0.0;
+	    END_IF;
+	    #Ws := LIMIT(MN := 0.0, IN := #Ws, MX := 1.0);
+	    
+	    #Hs := LIMIT(MN := 0.0, IN := INT_TO_REAL(#Height) / #H_MAX, MX := 1.0);
+	    
+	    #Score := #GAIN_W * #Ws + (1.0 - #GAIN_W) * #Hs;
+	    
+	    // Score 1 -> row 1 (bottom), score 0 -> top row
+	    #Pref := "Warehouse".Rows - REAL_TO_INT(#Score * INT_TO_REAL("Warehouse".Rows - 1));
+	END_REGION
+	
+	REGION 3 - Search: preferred row, then 1 lower, 1 higher, 2 lower, 2 higher ...
+	    FOR #k := 0 TO 2 * "Warehouse".Rows DO
+	        #d := (#k + 1) / 2;
+	        IF (#k MOD 2) = 1 THEN
+	            #Row := #Pref - #d;                   // lower first
+	        ELSE
+	            #Row := #Pref + #d;
+	        END_IF;
+	        
+	        IF #Row >= 1 AND #Row <= "Warehouse".Rows THEN
+	            FOR #Col := 1 TO "Warehouse".Columns DO
+	                #Cell := (#Row - 1) * "Warehouse".Columns + #Col;
+	                IF #Cell >= 1 AND #Cell <= 54 THEN
+	                    IF "Warehouse".Cell[#Line, #Cell].Status = 0 THEN
+	                        #Find_Free_Cell := #Cell;
+	                        RETURN;                   // first match = best match
+	                    END_IF;
+	                END_IF;
+	            END_FOR;
+	        END_IF;
+	    END_FOR;
+	END_REGION
+	
+END_FUNCTION
+
+DATA_BLOCK "Plant"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR 
+      EStop_OK : Bool;
+      Start : Bool;
+      Stop : Bool;
+      Reset : Bool;
+      Any_Fault : Bool;
+      Any_Free : Bool;
+      Line1_Free : Bool;
+      Line2_Free : Bool;
+      Line3_Free : Bool;
+   END_VAR
+
+
+BEGIN
+   Line1_Free := TRUE;
+   Line2_Free := TRUE;
+   Line3_Free := TRUE;
+
+END_DATA_BLOCK
+
+DATA_BLOCK "Track"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR 
+      L1_In { S7_SetPoint := 'False'} : "typePackage";   // Mailbox: package record from infeed to line 1
+      L2_In : "typePackage";   // Mailbox: package record from infeed to line 2
+      L3_In : "typePackage";
+      L1_In_Valid { S7_SetPoint := 'True'} : Bool;   // Mailbox flag: new record available
+      L2_In_Valid : Bool;   // Mailbox flag: new record available
+      L3_In_Valid : Bool;
+      C0_In { S7_SetPoint := 'False'} : "typePackage";   // Mailbox: package record from line 1 to crane 0
+      C1_In : "typePackage";   // Mailbox: package record from line 2 to crane 1
+      C2_In : "typePackage";
+      C0_In_Valid { S7_SetPoint := 'True'} : Bool;   // Mailbox flag: package waiting at pickup point
+      C1_In_Valid : Bool;   // Mailbox flag: package waiting at pickup point
+      C2_In_Valid : Bool;
+      Out { S7_SetPoint := 'False'} : "typePackage";   // Record of package handed over to outfeed
+      Out_2 : "typePackage";   // Mailbox: package record from crane 1 to outfeed 2
+      Out_3 : "typePackage";
+      Out_Valid { S7_SetPoint := 'True'} : Bool;   // Mailbox flag: package waiting on outfeed conveyor
+      Out_2_Valid : Bool;   // Mailbox flag: package waiting on outfeed conveyor
+      Out_3_Valid : Bool;
+      Out_Free : Bool;   // Outfeed empty and ready: crane may retrieve
+      Out_2_Free : Bool;   // Outfeed 2 empty and ready
+      Out_3_Free : Bool;
+      Static_1 : Bool;
+   END_VAR
+
+
+BEGIN
+
+END_DATA_BLOCK
+
+FUNCTION_BLOCK "Pi_Link"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_IN_OUT 
+      Regs : Array[0..19] of UInt;   // Modbus holding registers ("DB_Modbus".Holding_Reg)
+      HMI : "typeBadge_HMI";   // HMI interface (DB "Badge")
+      Users : Array[1..10] of "typeBadgeUser";   // User table ("Badge_Users".User)
+   END_VAR
+
+   VAR 
+      Last_Pi_HB : UInt;   // Pi heartbeat of last cycle
+      HB_Seen : Bool;   // Pi heartbeat changed at least once
+      Last_Seq : UInt;   // Last processed card sequence
+      Cur_UID : UDInt;   // Card of the logger in user
+      T_Pi {InstructionName := 'TON_TIME'; LibVersion := '1.0'; S7_SetPoint := 'False'} : TON_TIME;   // Pi heartbeat watchdog
+      T_Logout {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Auto logout timer
+   END_VAR
+
+   VAR_TEMP 
+      UID : UDInt;   // Card number of the new card
+      i : Int;   // Loop counter
+      Found : Int;   // Slot of the card, 0 = not found
+      Login_Now : Bool;   // A user logged in this cycle
+      Logout_Req : Bool;   // Same card again -> logout
+   END_VAR
+
+   VAR CONSTANT 
+      R_ACK : Int := 1;
+      R_RESULT : Int := 2;
+      R_LEVEL : Int := 3;
+      R_PI_HB : Int := 10;
+      R_SEQ : Int := 11;
+      R_UID_HI : Int := 12;
+      R_UID_LO : Int := 13;
+      MAX_USERS : Int := 10;
+   END_VAR
+
+
+BEGIN
+	REGION 1 - Pi heartbeat watchdog
+	    //Timer runs while the Pi heartbeat doesnot change
+	    #T_Pi(IN := #Regs[#R_PI_HB] = #Last_Pi_HB,
+	          PT := #HMI.Par.T_Pi_Timeout);
+	    IF #Regs[#R_PI_HB] <> #Last_Pi_HB THEN
+	        #HB_Seen := TRUE;
+	    END_IF;
+	    #Last_Pi_HB := #Regs[#R_PI_HB];
+	    
+	    #HMI.Sts.Pi_Online := #HB_Seen AND NOT #T_Pi.Q ;
+	    #HMI.Alm.%X0 := NOT #HMI.Sts.Pi_Online ;
+	END_REGION
+	
+	REGION 2 - New card from the Pi (sequence number changed)
+	    #Login_Now := FALSE;
+	    #Logout_Req := FALSE;
+	    
+	    IF (#Regs[#R_SEQ] <> #Last_Seq) AND (#Regs[#R_SEQ] <> 0) THEN
+	        #Last_Seq := #Regs[#R_SEQ];
+	        
+	        // Two 16 bit registers -> one 32 bit card number 
+	        #UID := UINT_TO_UDINT(#Regs[#R_UID_HI]) * 65536 + UINT_TO_UDINT(#Regs[#R_UID_LO]);
+	        #HMI.Sts.Last_UID := #UID;
+	        
+	        // Search the user table
+	        #Found := 0;
+	        FOR #i := 1 TO #MAX_USERS DO
+	            IF (#UID <> 0) AND (#Users[#i].UID = #UID) THEN
+	                #Found := #i;
+	                EXIT;
+	            END_IF;
+	        END_FOR;
+	        
+	        IF #Found = 0 THEN
+	            // Unknown card
+	            #HMI.Sts.Last_Result := 3;
+	            #HMI.Sts.Unknown_Count := #HMI.Sts.Unknown_Count + 1;
+	            #HMI.Alm.%X1 := TRUE;
+	        ELSIF NOT #Users[#Found].Enabled THEN
+	            // Card is known but blocked
+	            #HMI.Sts.Last_Result := 2;
+	        ELSE
+	            //Login (also switches from another user)
+	            #Cur_UID := #UID;
+	            #HMI.Sts.Logged_In := TRUE;
+	            #HMI.Sts.Level := #Users[#Found].Level;
+	            #HMI.Sts.Name := #Users[#Found].Name;
+	            #HMI.Sts.Last_Result := 1;
+	            #HMI.Alm.%X1 := FALSE;
+	            #Login_Now := TRUE;
+	        END_IF;
+	        
+	        //Tell the Pi that this card is done
+	        #Regs[#R_ACK] := #Last_Seq;
+	    END_IF;
+	    END_REGION
+	    
+	    REGION 3 - Logout (same card, HMI button, auto logout)
+	        //Timer restarts with every login
+	        #T_Logout(IN := #HMI.Sts.Logged_In AND NOT #Login_Now AND (#HMI.Par.T_Auto_Logout > T#0S),
+	                  PT := #HMI.Par.T_Auto_Logout);
+	        
+	        IF #Logout_Req OR #HMI.Cmd.Logout OR #T_Logout.Q THEN
+	            #HMI.Sts.Logged_In := FALSE;
+	            #HMI.Sts.Level := 0;
+	            #HMI.Sts.Name := '';
+	            #Cur_UID := 0;
+	        END_IF;
+	        #HMI.Cmd.Logout := FALSE;
+	    END_REGION
+	    
+	    REGION 4 - Teach a new card / acknowledge alarm
+	        //present the new card -> Last_UID, then set Teach_Slot, Teach_Level, Teach 
+	        IF #HMI.Cmd.Teach THEN
+	            IF (#HMI.Cmd.Teach_Slot >= 1) AND (#HMI.Cmd.Teach_Slot <= #MAX_USERS)
+	                AND (#HMI.Sts.Last_UID <> 0) AND (#HMI.Cmd.Teach_Level >= 1) AND (#HMI.Cmd.Teach_Level <= 5)
+	            THEN
+	                #Users[#HMI.Cmd.Teach_Slot].UID := #HMI.Sts.Last_UID;
+	                #Users[#HMI.Cmd.Teach_Slot].Level := #HMI.Cmd.Teach_Level;
+	                #Users[#HMI.Cmd.Teach_Slot].Enabled := TRUE;
+	            END_IF;
+	            #HMI.Cmd.Teach := FALSE;
+	        END_IF;
+	    END_REGION
+	    
+	    REGION 5 - Registers to the Pi
+	        #Regs[#R_RESULT] := INT_TO_UINT(#HMI.Sts.Last_Result);
+	        #Regs[#R_LEVEL] := INT_TO_UINT(#HMI.Sts.Level);
+	    END_REGION
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK "System"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      Start_Edge {InstructionName := 'R_TRIG'; LibVersion := '1.0'; S7_SetPoint := 'False'} : R_TRIG;
+   END_VAR
+
+
+BEGIN
+	REGION Not_Halt (Öffner : TRUE = OK)
+	    "Plant".EStop_OK := "Emergency_Stop";
+	END_REGION
+	
+	REGION Anlagen-Befehle : Taster in Factory I/O Oder HMI
+	    #Start_Edge(CLK := "Start_Button");
+	    
+	    "Plant".Start := #Start_Edge.Q OR "HMI".Plant.Start;
+	    "Plant".Stop := NOT "Stop_Button" OR "HMI".Plant.Stop;  // Stop-Taster ist öffener
+	    
+	    //HMI-Impulse löschen (Wurden in "Plant" übernommen)
+	    "HMI".Plant.Start := FALSE;
+	    "HMI".Plant.Stop := FALSE;
+	    "HMI".Plant.Reset := FALSE;
+	END_REGION
+	
+	REGION Sammelstörung und Meldegeräte 
+	    "Plant".Any_Fault := "HMI".Infeed.Sts.Fault;        // später : OR Line_1 OR Line_2 OR Line_3
+	    
+	    "Warning_Light" := "Plant".Any_Fault OR NOT "Plant".EStop_OK;
+	    "Alarm_Siren" := NOT "Plant".EStop_OK;
+	END_REGION
+	
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "Badge_Users"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR RETAIN
+      User { S7_SetPoint := 'False'} : Array[1..10] of "typeBadgeUser";   // User table, survives power off
+   END_VAR
+
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_Modbus"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT 
+      Holding_Reg : Array[0..19] of UInt;   // Modbus holding registers 0..19 (0-9 PLC Writes,10-19 Pi writes)
+      Conn {InstructionName := 'TCON_IP_v4'; LibVersion := '1.0'; S7_SetPoint := 'False'} : TCON_IP_v4;
+      Status { S7_SetPoint := 'True'} : Word;   // Current STATUS of MB_SERVER
+      Last_Error : Word;   // STATUS of the last error (stays until overwritten)
+      Write_Count : UInt;   // +1 every time the Pi writes registers (NDR)
+      Read_Count : UInt;   // +1 every time the Pi reads registers (DR)
+   END_STRUCT;
+
+
+BEGIN
+   Conn.InterfaceId := 64;
+   Conn.ID := 1;
+   Conn.LocalPort := 502;
+
+END_DATA_BLOCK
+
+DATA_BLOCK "Pi_Link_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"Pi_Link"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "System_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"System"
+
+BEGIN
+
+END_DATA_BLOCK
+

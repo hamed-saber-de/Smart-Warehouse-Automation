@@ -27,3 +27,7 @@ desktop.ini
 .DS_Store
 .vscode/
 __pycache__/
+
+# ---- Python (Raspberry Pi) ----
+__pycache__/
+*.pyc
