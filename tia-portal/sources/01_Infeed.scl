@@ -1,0 +1,299 @@
+﻿FUNCTION_BLOCK "Infeed"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      Step : Int;   // Current step of scale zone sequence
+      Step_Last : Int;   // Scale zone step of previous cycle (for timeout reset)
+      Step_Chain : Int;   // Current step of chain transfer zone sequence
+      Step_Chain_Last : Int;   // Chain zone step of previous cycle (for timeout reset)
+      Mode : Int;   // Operating mode: 0 = off, 1 = auto, 2 = manual
+      Running : Bool;   // Automatic mode is running
+      Fault : Bool;   // Station fault active (reset required)
+      Watchdog_On : Bool;   // Step time monitoring active in scale zone
+      Watchdog_Chain : Bool;   // Step time monitoring active in chain zone
+      Chain_Request : Bool;   // Handover request: new package coming to chain transfer
+      Pkg_Scale { S7_SetPoint := 'False'} : "typePackage";   // Data record of package on scale
+      Pkg_Chain : "typePackage";   // Data record of package on chain transfer
+      Weight : Real;
+      Cnt_Light : DInt;   // Counter for light package IDs
+      Cnt_Medium : DInt;   // Counter for medium package IDs
+      Cnt_Heavy : DInt;   // Counter for Heavy package IDs
+      Class : Int;
+      T_Step {InstructionName := 'TON_TIME'; LibVersion := '1.0'; S7_SetPoint := 'False'} : TON_TIME;   // Step timeout timer, scale zone
+      T_Settle {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Scale settling time before reading weight
+      T_Step_Chain {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Step timeout timer, chain zone
+      T_Chain_Free {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Chain sensor free long enough (debounce for pallet gaps)
+      Exit_Left_Fall {InstructionName := 'F_TRIG'; LibVersion := '1.0'} : F_TRIG;   // Package has left chain transfer to the left
+      Exit_Straight_Fall {InstructionName := 'F_TRIG'; LibVersion := '1.0'} : F_TRIG;   // Package has left chain transfer straight
+      Exit_Right_Fall {InstructionName := 'F_TRIG'; LibVersion := '1.0'} : F_TRIG;   // Package has left chain transfer to the right
+   END_VAR
+
+   VAR_TEMP 
+      Start_Req : Bool;   // Start command (button or HMI)
+      Stop_Req : Bool;   // Stop command (button or HMI)
+      Reset_Req : Bool;   // Fault reset command (button or HMI)
+      Auto_Run : Bool;   // Automatic mode active and running
+      Man : Bool;   // Manual mode active
+      Exit_Done : Bool;   // Package left chain transfer in its target direction
+   END_VAR
+
+
+BEGIN
+	//========================================================================
+	REGION 1 - Befehle und Betriebsart
+	//========================================================================
+	
+	    #Start_Req := "Plant".Start OR "HMI".Infeed.Cmd.Start ;
+	    #Stop_Req  := "Plant".Stop OR "HMI".Infeed.Cmd.Stop   ;
+	    #Reset_Req := "Plant".Reset OR "HMI".Infeed.Cmd.Reset ;
+	
+	    // Betriebsart nur wechseln, wenn die Automatik steht
+	    IF NOT #Running THEN
+	        IF "HMI".Infeed.Cmd.Mode_Auto THEN
+	            #Mode := 1;
+	        ELSIF "HMI".Infeed.Cmd.Mode_Manual THEN
+	            #Mode := 2;
+	            #Step := 0;
+	        END_IF;
+	    END_IF;
+	    
+	    // Ohne HMI : Start-Taster schaltet auf Automatik
+	    IF #Start_Req AND #Mode = 0 THEN
+	        #Mode := 1;
+	    END_IF;
+	    
+	    //Automatik Ein / Aus
+	    IF NOT "Plant".EStop_OK OR #Stop_Req OR #Fault OR #Mode <> 1 THEN
+	        #Running := FALSE;
+	    ELSIF #Start_Req THEN
+	        #Running := TRUE;
+	    END_IF;
+	    
+	    // Quittieren
+	    IF #Reset_Req THEN
+	        #Fault := FALSE;
+	        "HMI".Infeed.Alm := 16#0000;
+	    END_IF;
+	    
+	    // HMI-Impulse löschen
+	    "HMI".Infeed.Cmd.Start := FALSE;
+	    "HMI".Infeed.Cmd.Stop := FALSE;
+	    "HMI".Infeed.Cmd.Reset := FALSE;
+	    "HMI".Infeed.Cmd.Mode_Auto := FALSE;
+	    "HMI".Infeed.Cmd.Mode_Manual := FALSE;
+	    
+	    
+	    #Auto_Run := (#Mode = 1) AND #Running;
+	    #Man := (#Mode = 2);
+	END_REGION
+	// =================================================================
+	REGION 2a - Schrittkette WAAGE (Zone 1)
+	    // =================================================================
+	    #Watchdog_On := FALSE;
+	    
+	    IF #Auto_Run THEN
+	        CASE #Step OF
+	            0:  // ---- Bereit
+	                #Step := 10;
+	                
+	            10: // ---- Transport bis Teil auf der Waage
+	                #Watchdog_On := TRUE;
+	                IF "Infeed_Sensor_Scale" THEN
+	                    #Step := 20;                // Baender stoppen automatisch (Region 4)
+	                END_IF;
+	                
+	            20: // ---- Wiegen: Beruhigungszeit, dann Akte anlegen
+	                IF #T_Settle.Q THEN
+	                    // Net weight in kg: (volt - pallet) * kg per volt          
+	                    #Pkg_Scale.Weight := ("Infeed_Scale_Weight" - "HMI".Infeed.Par.Scale_Tare)
+	                    * "HMI".Infeed.Par.Scale_Factor;    // <<< NEW
+	                    
+	                    // Gewichtsklasse + ID je Klasse
+	                    IF #Pkg_Scale.Weight <= "HMI".Infeed.Par.Limit_Light THEN
+	                        #Pkg_Scale.Class := 1;
+	                        #Cnt_Light := #Cnt_Light + 1;
+	                        #Pkg_Scale.ID := 100000 + #Cnt_Light;
+	                    ELSIF #Pkg_Scale.Weight <= "HMI".Infeed.Par.Limit_Medium THEN
+	                        #Pkg_Scale.Class := 2;
+	                        #Cnt_Medium := #Cnt_Medium + 1;
+	                        #Pkg_Scale.ID := 200000 + #Cnt_Medium;
+	                    ELSE
+	                        #Pkg_Scale.Class := 3;
+	                        #Cnt_Heavy := #Cnt_Heavy + 1;
+	                        #Pkg_Scale.ID := 300000 + #Cnt_Heavy;
+	                    END_IF;
+	                    
+	                    #Pkg_Scale.Status := 1;     // unterwegs
+	                    #Step := 30;
+	                END_IF;
+	                
+	            30: // ---- Warten, bis Kettenfoerderer frei ist -> Uebergabe
+	                IF #Step_Chain = 0 AND NOT #Chain_Request THEN
+	                    #Pkg_Chain := #Pkg_Scale;   // Akte wandert mit Teil
+	                    #Chain_Request := TRUE;     // Zone 2 benachrichtigen
+	                    #Step := 40;
+	                END_IF;
+	                
+	            40: // ---- Abtransport: Teil verlaesst die Waage
+	                #Watchdog_On := TRUE;
+	                IF NOT "Infeed_Sensor_Scale" THEN
+	                    #Step := 10;                // naechstes Teil
+	                END_IF;
+	                
+	            ELSE
+	                #Step := 0;
+	        END_CASE;
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 2b - Schrittkette KETTENFOERDERER (Zone 2)
+	    // =================================================================
+	    #Watchdog_Chain := FALSE;
+	    
+	    // Teil hat den Kettenfoerderer in seine Richtung verlassen?
+	    CASE #Pkg_Chain.Class OF
+	        1:
+	            #Exit_Done := #Exit_Left_Fall.Q;
+	        2:
+	            #Exit_Done := #Exit_Straight_Fall.Q;
+	        3:
+	            #Exit_Done := #Exit_Right_Fall.Q;
+	        ELSE                                    
+	            #Exit_Done := FALSE;                
+	    END_CASE;
+	    
+	    IF #Auto_Run THEN
+	        CASE #Step_Chain OF
+	            0:  // ---- Frei, wartet auf Uebergabe
+	                IF #Chain_Request THEN
+	                    #Chain_Request := FALSE;
+	                    #Step_Chain := 10;
+	                END_IF;
+	                
+	            10: // ---- Infeed until front edge of package reaches chain sensor
+	                #Watchdog_Chain := TRUE;
+	                IF "Infeed_Sensor_Chain" THEN
+	                    #Step_Chain := 15;
+	                END_IF;
+	                
+	            15: // ---- Keep moving until package tail has passed sensor (debounced)
+	                #Watchdog_Chain := TRUE;
+	                IF #T_Chain_Free.Q THEN
+	                    #Step_Chain := 17;
+	                END_IF;
+	                
+	            17: // ---- Package is on the chain, chain STOPPED
+	                //      Light packages wait here until line 1 has space (normal waiting, no watchdog)
+	                IF (#Pkg_Chain.Class <> 1) OR "Plant".Line1_Free THEN
+	                    #Step_Chain := 20;
+	                END_IF;
+	                
+	            20: // ---- Sortieren je nach Klasse (Ausgaenge in Region 4)
+	                // Light package: only monitor time while line 1 is moving
+	                // Only monitor time while the target line is moving
+	                #Watchdog_Chain := ((#Pkg_Chain.Class = 1) AND "L1_Conv_Z1")
+	                OR ((#Pkg_Chain.Class = 2) AND "L2_Conv_Z1")
+	                OR (#Pkg_Chain.Class = 3);
+	                IF #Exit_Done THEN
+	                    #Step_Chain := 30;
+	                END_IF;
+	                
+	            30: // ---- Fertig -> Akte an Linie uebergeben
+	                "HMI".Infeed.Sts.Parts_Count := "HMI".Infeed.Sts.Parts_Count + 1;
+	                IF #Pkg_Chain.Class = 1 THEN
+	                    "Track".L1_In := #Pkg_Chain;
+	                    "Track".L1_In_Valid := TRUE;
+	                ELSIF #Pkg_Chain.Class = 2 THEN
+	                    "Track".L2_In := #Pkg_Chain;
+	                    "Track".L2_In_Valid := TRUE;
+	                END_IF;
+	                #Step_Chain := 0;
+	                
+	            ELSE
+	                #Step_Chain := 0;
+	        END_CASE;
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 3 - Timers, edges, monitoring
+	    // =================================================================
+	    #T_Settle(IN := #Auto_Run AND (#Step = 20),
+	              PT := "HMI".Infeed.Par.T_Settle);
+	    
+	    // Chain sensor must be FALSE for T_Sensor_Free -> ignores gaps between pallet boards
+	    #T_Chain_Free(IN := NOT "Infeed_Sensor_Chain",
+	                  PT := "HMI".Infeed.Par.T_Sensor_Free);
+	    
+	    #Exit_Left_Fall(CLK := "Infeed_Sensor_Exit_Left");
+	    #Exit_Straight_Fall(CLK := "Infeed_Sensor_Exit_Straight");
+	    #Exit_Right_Fall(CLK := "Infeed_Sensor_Exit_Right");
+	    
+	    // Timeout zone 1
+	    #T_Step(IN := #Watchdog_On AND (#Step = #Step_Last),
+	            PT := "HMI".Infeed.Par.T_Step_Timeout);
+	    #Step_Last := #Step;
+	    
+	    // Timeout zone 2
+	    #T_Step_Chain(IN := #Watchdog_Chain AND (#Step_Chain = #Step_Chain_Last),
+	                  PT := "HMI".Infeed.Par.T_Step_Timeout);
+	    #Step_Chain_Last := #Step_Chain;
+	    
+	    IF #T_Step.Q OR #T_Step_Chain.Q THEN
+	        #Fault := TRUE;
+	        "HMI".Infeed.Alm.%X1 := TRUE;      // Bit 1: step timeout
+	    END_IF;
+	    
+	    IF NOT "Plant".EStop_OK THEN
+	        "HMI".Infeed.Alm.%X0 := TRUE;      // Bit 0: emergency stop
+	    END_IF;
+	END_REGION
+	// =================================================================
+	REGION 4 - Ausgaenge (nur hier!)
+	// =================================================================
+	    IF #Man THEN
+	        "Infeed_Emitter" := "HMI".Infeed.Cmd.Man[0] AND "Plant".EStop_OK;
+	        "Infeed_Conv_Entry" := "HMI".Infeed.Cmd.Man[1] AND "Plant".EStop_OK;
+	        "Infeed_Scale_Fwd" := "HMI".Infeed.Cmd.Man[2] AND "Plant".EStop_OK;
+	        "Infeed_Conv_ToChain" := "HMI".Infeed.Cmd.Man[3] AND "Plant".EStop_OK;
+	        "Infeed_Chain_Fwd" := "HMI".Infeed.Cmd.Man[4] AND "Plant".EStop_OK;
+	        "Infeed_Chain_Left" := "HMI".Infeed.Cmd.Man[5] AND "Plant".EStop_OK
+	        AND NOT "HMI".Infeed.Cmd.Man[6];
+	        "Infeed_Chain_Right" := "HMI".Infeed.Cmd.Man[6] AND "Plant".EStop_OK
+	        AND NOT "HMI".Infeed.Cmd.Man[5];
+	    ELSE
+	        // Zone 1
+	        "Infeed_Emitter" := FALSE;    // Emitter laeuft in Factory I/O selbst
+	        "Infeed_Conv_Entry" := #Auto_Run AND ((#Step = 10) OR (#Step = 40));
+	        "Infeed_Scale_Fwd" := #Auto_Run AND ((#Step = 10) OR (#Step = 40));
+	        // Zone 2
+	        "Infeed_Conv_ToChain":= #Auto_Run AND ((#Step_Chain = 10) OR (#Step_Chain = 15));   
+	        "Infeed_Chain_Fwd"   := #Auto_Run AND ((#Step_Chain = 10) OR (#Step_Chain = 15) OR ((#Step_Chain = 20) AND (#Pkg_Chain.Class = 2)));
+	        "Infeed_Chain_Left"  := #Auto_Run AND (#Step_Chain = 20) AND (#Pkg_Chain.Class = 1);
+	        "Infeed_Chain_Right" := #Auto_Run AND (#Step_Chain = 20) AND (#Pkg_Chain.Class = 3);
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 5 - Status zum HMI
+	// =================================================================
+	    "HMI".Infeed.Sts.Mode := #Mode;
+	    "HMI".Infeed.Sts.Step := #Step;
+	    "HMI".Infeed.Sts.Running := #Running;
+	    "HMI".Infeed.Sts.Fault := #Fault;
+	    "HMI".Infeed.Last_Weight := #Pkg_Scale.Weight;
+	    "HMI".Infeed.Last_Class := #Pkg_Scale.Class;
+	END_REGION
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "Infeed_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"Infeed"
+
+BEGIN
+
+END_DATA_BLOCK
+

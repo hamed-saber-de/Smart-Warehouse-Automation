@@ -1,0 +1,233 @@
+﻿TYPE "typeCrane_Par"
+VERSION : 0.1
+// =====================================================================
+//  Smart Warehouse - Stacker Crane 0 (Line 1)  v2: store + RETRIEVE
+//  Contents: UDT typeCrane_Par, UDT typeCrane_HMI, FC Find_Cell_By_ID,
+//            FB Crane_0
+//  Import AFTER Outfeed.scl (needs "Track".Out / Out_Valid / Out_Free).
+//  After generating: OB1 network Crane_0 -> right click -> Update block call
+//
+//  Retrieval from Watch table / HMI:
+//    "HMI".Crane_0.Ret_Cell := 17      (or Ret_Cell := 0 and Ret_ID := 100003)
+//    "HMI".Crane_0.Ret_Req  := TRUE    (pulse, PLC clears it)
+// =====================================================================
+   STRUCT
+      Pick_Right : Bool := TRUE;   // Fork direction to infeed conveyor: TRUE = right, FALSE = left
+      Store_Right : Bool := FALSE;   // Fork direction to rack: TRUE = right, FALSE = left
+      Out_Right : Bool := TRUE;   // Fork direction to outfeed conveyor: TRUE = right, FALSE = left
+      Out_Pos : Int := 9;   // Crane position of outfeed conveyor (1..54)
+      T_Arrive : Time := T#500MS;   // Crane must stand still this long = arrived at target
+      T_Lift : Time := T#1S;   // Time for lift up / down (no lift sensor)
+      T_Step_Timeout : Time := T#1M;   // Max. time per step before fault
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeInfeed_Par"
+VERSION : 0.1
+   STRUCT
+      Auto_Emit : Bool := TRUE;   // Request new packages automatically
+      T_Step_Timeout : Time := T#15s;   // Max. time per step before fault
+      T_Sensor_Free : Time := T#300ms;   // Min. time chain sensor must be free = package tail passed
+      T_Settle : Time := T#1s;   // Scale settling time before reading weight
+      Weight_Present : Real := 1.0;   // Min. net weight in kg for plausible package
+      Limit_Light : Real := 9.0;   // Net weight <= limit -> light (class 1)
+      Limit_Medium : Real := 12.5;   // Net weight <= limit -> medium (class 2), above -> heavy (class 3)
+      Scale_Factor : Real := 10.0;   // Scale conversion factor in kg per volt (100 kg = 10 V)
+      Scale_Tare : Real := 2.0;   // Scale reading of empty pallet in volt (20 kg)
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeLine_Par"
+VERSION : 0.1
+   STRUCT
+      T_Gap : Time := T#500ms;   // Sensor must be free this long = package fully passed (pallet gaps)
+      Capacity : Int := 7;   // Max. packages on line before infeed stops sending
+      Resume_Count : Int := 2;   // Line full: accept new packages again when count <= this value
+      B_Capacity : Int := 3;
+      T_Full_Alarm : Time := T#5m;   // Alarm if line stays full longer than this
+      T_Step_Timeout : Time := T#15s;   // Max. time per turntable step before fault
+      T_TT_Center : Time := T#50ms;   // Turntable: both limits free this long = package centered
+      TT_Exit_Fwd : Bool := TRUE;   // Exit direction at 90 deg: TRUE = Roll(+), FALSE = Roll(-)
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeOutfeed_Par"
+VERSION : 0.1
+// =====================================================================
+//  Smart Warehouse - Outfeed (Auslagerstich) after stacker crane 0
+//  Contents: UDT typeOutfeed_Par, UDT typeOutfeed_HMI, FB Outfeed
+//  Before generating:
+//    - Tag table IO_Outfeed imported
+//    - DB "Track": add  Out : "typePackage";  Out_Valid : Bool;  Out_Free : Bool;
+//  After generating:
+//    - DB "HMI": add line  Outfeed : "typeOutfeed_HMI"
+//    - OB1: new network, call FB Outfeed -> instance DB Outfeed_DB
+// =====================================================================
+   STRUCT
+      T_Gap : Time := T#500MS;   // Sensor must be free this long = package fully passed (pallet gaps)
+      T_TT_Center : Time := T#50MS;   // Both TT limits free this long = package centered
+      TT_Exit_Fwd : Bool := TRUE;   // At 90 deg: TRUE = rollers (+) to exit, FALSE = rollers (-)
+      T_Step_Timeout : Time := T#15S;   // Max. time per step before fault
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeStation_Cmd"
+VERSION : 0.1
+   STRUCT
+      Start : Bool;
+      Stop : Bool;
+      Reset : Bool;
+      Mode_Auto : Bool;
+      Mode_Manual : Bool;
+      Man : Array[0..7] of Bool;
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeStation_Sts"
+VERSION : 0.1
+   STRUCT
+      Mode : Int;
+      Step : Int;
+      Running : Bool;
+      Fault : Bool;
+      Parts_Count : DInt;
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeBadge_HMI"
+VERSION : 0.1
+   STRUCT
+      Cmd : Struct
+         Logout : Bool;   // Pulse: log out current user
+         Ack : Bool;   // Pulse: acknowledge unknown card alarm
+         Teach : Bool;   // Pulse: store Last_UID into Teach_Slot
+         Teach_Slot : Int;   // User slot 1..10 for teach
+         Teach_Level : Int;   // Level for the taught card 1..5
+      END_STRUCT;
+      Sts : Struct
+         Pi_Online : Bool;   // Pi heartbeat is alive
+         Logged_In : Bool;   // A user is logged in
+         Level : Int;   // Current access level (0 = nobody)
+         "Name" : String[20];   // Current user name
+         Last_UID : UDInt;   // Last card that was read
+         Last_Result : Int;   // 1 login,2 logout, 3 unknown, 4 blocked
+         Unknown_Count : Int;   // Number of rejected cards
+      END_STRUCT;
+      Par : Struct
+         T_Pi_Timeout : Time := T#3s;   // No Pi heartbeat -> offline
+         T_Auto_Logout : Time := T#10m;   // Automatic Logout, T#0S = never
+      END_STRUCT;
+      Alm : Word;   // Bit 0 = Pi offline, Bit 1 = unknown card
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeCrane_HMI"
+VERSION : 0.1
+   STRUCT
+      Cmd : "typeStation_Cmd";   // Commands from HMI (Man[0] fork left, Man[1] fork right, Man[2] lift)
+      Sts : "typeStation_Sts";   // Status to HMI (Parts_Count = packages stored)
+      Par : "typeCrane_Par";   // Crane parameters
+      Man_Target : Int;   // Manual mode: target cell 1..54, 55 = rest
+      Last_Cell : Int;   // Last cell used for storing
+      Ret_Req : Bool;   // Pulse: retrieval request (PLC clears it)
+      Ret_Cell : Int;   // Retrieval by cell number 1..54 (0 = use Ret_ID)
+      Ret_ID : DInt;   // Retrieval by package ID (used when Ret_Cell = 0)
+      Ret_Pending : Bool;   // Status: retrieval accepted, waiting / running
+      Ret_Count : DInt;   // Number of packages retrieved
+      Alm : Word;   // Bit0 E-stop, Bit1 step timeout, Bit2 warehouse full, Bit3 retrieval rejected
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeInfeed_HMI"
+VERSION : 0.1
+   STRUCT
+      Cmd { S7_SetPoint := 'False'} : "typeStation_Cmd";
+      Sts : "typeStation_Sts";
+      Par : "typeInfeed_Par" := (TRUE, T#15s, (), (), (), (), (), (), ());
+      Last_Weight { S7_SetPoint := 'True'} : Real;
+      Last_Class : Int;
+      Alm : Word;
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeLine_HMI"
+VERSION : 0.1
+   STRUCT
+      Cmd { S7_SetPoint := 'False'} : "typeStation_Cmd";   // Commands from HMI
+      Sts : "typeStation_Sts";   // Status to HMI
+      Par : "typeLine_Par";   // Line parameters
+      Count { S7_SetPoint := 'True'} : Int;   // Number of packages on line
+      Last_Height : Int;   // Last measured height
+      Alm : Word;   // Bit0 E-stop, Bit2 two packages in measurement, Bit3 queue overflow, Bit4 no height, Bit5 line full too long
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeOutfeed_HMI"
+VERSION : 0.1
+   STRUCT
+      Cmd : "typeStation_Cmd";   // Man[0] load conv, Man[1] TT turn, Man[2] roll +, Man[3] roll -, Man[4] exit conv
+      Sts : "typeStation_Sts";   // Status (Parts_Count = packages shipped)
+      Par : "typeOutfeed_Par";   // Parameters
+      Last_ID : DInt;   // ID of last shipped package
+      Alm : Word;   // Bit0 E-stop, Bit1 step timeout
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeSlot"
+VERSION : 0.1
+// =====================================================================
+//  Smart Warehouse - Storage location assignment (Lagerplatzvergabe)
+//  Contents: UDT typeSlot, DB Warehouse, FC Find_Free_Cell,
+//            DB Test_Store + FC Test_Storage (test without crane)
+//  After "Generate blocks from source": set DB Warehouse to RETAIN!
+// =====================================================================
+   STRUCT
+      ID : DInt;   // Package ID (0 = empty)
+      Barcode : String[20];   // Package barcode (for retrieval)
+      Weight : Real;   // Net weight in kg
+      Class : Int;   // 1 = light, 2 = medium, 3 = heavy
+      Height : Int;   // Measured height (light array)
+      Status : Int;   // 0 = empty, 2 = stored, 3 = retrieval requested
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typePackage"
+VERSION : 0.1
+   STRUCT
+      ID : DInt;   // Unique package ID (100001.. light, 200001.. medium, 300001.. heavy)
+      Barcode : String[20];   // Barcode from camera (later)
+      Weight : Real;   // Measured weight from scale
+      Class : Int;   // Weight class: 1 = light, 2 = medium, 3 = heavy
+      Line : Int;   // Target line (1..3)
+      Height : Int;   // Measured height from light array
+      Crane : Int;   // Assigned stacker crane
+      Row : Int;   // Storage position: Row
+      Column : Int;   // Storage position: column
+      Status : Int;   // 0 = empty, 1 = in transit, 2 = stored, 3 = retrieval requested, 4 = retrieved
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeBadgeUser"
+VERSION : 0.1
+   STRUCT
+      UID : UDInt;   // Card number as printed by the reader, 0 = slot empty
+      "Name" : String[20];   // User name shown on the HMI
+      Level : Int;   // Access level 1..5
+      Enabled : Bool;   // False= card Blocked
+   END_STRUCT;
+
+END_TYPE
+
