@@ -15,6 +15,7 @@ NON_RETAIN
       Crane_2 : "typeCrane_HMI";
       Outfeed_3 : "typeOutfeed_HMI";
       Badge : "typeBadge_HMI";   // RFID badge login (Pi link)
+      Badge_Reg { S7_SetPoint := 'False'} : "typeBadgeReg_HMI";
    END_VAR
 
 
@@ -247,6 +248,7 @@ VERSION : 0.1
       Regs : Array[0..19] of UInt;   // Modbus holding registers ("DB_Modbus".Holding_Reg)
       HMI : "typeBadge_HMI";   // HMI interface (DB "Badge")
       Users : Array[1..10] of "typeBadgeUser";   // User table ("Badge_Users".User)
+      Reg : "typeBadgeReg_HMI";   // Badge registration (approval by higher level)
    END_VAR
 
    VAR 
@@ -256,6 +258,8 @@ VERSION : 0.1
       Cur_UID : UDInt;   // Card of the logger in user
       T_Pi {InstructionName := 'TON_TIME'; LibVersion := '1.0'; S7_SetPoint := 'False'} : TON_TIME;   // Pi heartbeat watchdog
       T_Logout {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Auto logout timer
+      Reg_UID { S7_SetPoint := 'True'} : UDInt;   // Card number of the new user
+      T_Reg {InstructionName := 'TON_TIME'; LibVersion := '1.0'; S7_SetPoint := 'False'} : TON_TIME;   // Registration timeout
    END_VAR
 
    VAR_TEMP 
@@ -264,6 +268,8 @@ VERSION : 0.1
       Found : Int;   // Slot of the card, 0 = not found
       Login_Now : Bool;   // A user logged in this cycle
       Logout_Req : Bool;   // Same card again -> logout
+      Slot : Int;   // Free slot in the user table
+      Reg_Card : Bool;   // Card was used for registration
    END_VAR
 
    VAR CONSTANT 
@@ -292,14 +298,29 @@ BEGIN
 	    #HMI.Alm.%X0 := NOT #HMI.Sts.Pi_Online ;
 	END_REGION
 	
+	REGION 2a - Registration commands
+	    IF #Reg.cmd.Start THEN
+	        IF (#Reg.cmd.Level >= 1) AND (#Reg.cmd.Level <= 4) AND (LEN(#Reg.cmd.Name) > 0)
+	        THEN
+	            #Reg.Sts.Step := 10;      // wait for the new card
+	        ELSE
+	            #Reg.Sts.Step := 95;      //invalid name or level
+	        END_IF;
+	        #Reg_UID := 0;
+	        #Reg.cmd.Start := FALSE;
+	    END_IF;
+	    
+	END_REGION
+	
 	REGION 2 - New card from the Pi (sequence number changed)
 	    #Login_Now := FALSE;
 	    #Logout_Req := FALSE;
+	    #Reg_Card := FALSE;
 	    
 	    IF (#Regs[#R_SEQ] <> #Last_Seq) AND (#Regs[#R_SEQ] <> 0) THEN
 	        #Last_Seq := #Regs[#R_SEQ];
 	        
-	        // Two 16 bit registers -> one 32 bit card number 
+	        // Two 16 bit registers -> one 32 bit card number
 	        #UID := UINT_TO_UDINT(#Regs[#R_UID_HI]) * 65536 + UINT_TO_UDINT(#Regs[#R_UID_LO]);
 	        #HMI.Sts.Last_UID := #UID;
 	        
@@ -312,17 +333,67 @@ BEGIN
 	            END_IF;
 	        END_FOR;
 	        
-	        IF #Found = 0 THEN
-	            // Unknown card
-	            #HMI.Sts.Last_Result := 3;
+	        IF (#Reg.Sts.Step = 10) OR (#Reg.Sts.Step = 20) THEN
+	            // ---------- Registration: the card is NOT used for login ----------
+	            #Reg_Card := TRUE;
+	            
+	            IF #Reg.Sts.Step = 10 THEN
+	                // Step 10: the new card must not be registered yet
+	                IF #Found <> 0 THEN
+	                    #Reg.Sts.Step := 91;              // card already registered
+	                    #HMI.Sts.Last_Result := 7;
+	                ELSE
+	                    #Reg_UID := #UID;
+	                    #Reg.Sts.Step := 20;              // wait for the approver
+	                    #HMI.Sts.Last_Result := 5;
+	                END_IF;
+	            ELSE
+	                // Step 20: approver must be known, enabled and have a HIGHER level
+	                IF #Found = 0 THEN
+	                    #Reg.Sts.Step := 92;              // approver unknown
+	                    #HMI.Sts.Last_Result := 7;
+	                ELSIF NOT #Users[#Found].Enabled
+	                    OR (#Users[#Found].Level <= #Reg.cmd.Level)
+	                THEN
+	                    #Reg.Sts.Step := 92;              // approver blocked or level too low
+	                    #HMI.Sts.Last_Result := 7;
+	                ELSE
+	                    // Find a free slot (UID = 0)
+	                    #Slot := 0;
+	                    FOR #i := 1 TO #MAX_USERS DO
+	                        IF #Users[#i].UID = 0 THEN
+	                            #Slot := #i;
+	                            EXIT;
+	                        END_IF;
+	                    END_FOR;
+	                    
+	                    IF #Slot = 0 THEN
+	                        #Reg.Sts.Step := 93;          // user table full
+	                        #HMI.Sts.Last_Result := 7;
+	                    ELSE
+	                        #Users[#Slot].UID := #Reg_UID;
+	                        #Users[#Slot].Name := #Reg.cmd.Name;
+	                        #Users[#Slot].Level := #Reg.cmd.Level;
+	                        #Users[#Slot].Enabled := TRUE;
+	                        #Reg.Sts.Step := 30;          // registered
+	                        #HMI.Sts.Last_Result := 6;
+	                    END_IF;
+	                END_IF;
+	            END_IF;
+	            
+	        ELSIF #Found = 0 THEN
+	            // ---------- Normal login / logout ----------
+	            #HMI.Sts.Last_Result := 3;               // unknown card
 	            #HMI.Sts.Unknown_Count := #HMI.Sts.Unknown_Count + 1;
 	            #HMI.Alm.%X1 := TRUE;
 	        ELSIF NOT #Users[#Found].Enabled THEN
-	            // Card is known but blocked
+	            #HMI.Sts.Last_Result := 4;               // card blocked
+	            #HMI.Alm.%X1 := TRUE;
+	        ELSIF #HMI.Sts.Logged_In AND (#UID = #Cur_UID) THEN
+	            #Logout_Req := TRUE;                     // same card again -> logout
 	            #HMI.Sts.Last_Result := 2;
 	        ELSE
-	            //Login (also switches from another user)
-	            #Cur_UID := #UID;
+	            #Cur_UID := #UID;                        // login
 	            #HMI.Sts.Logged_In := TRUE;
 	            #HMI.Sts.Level := #Users[#Found].Level;
 	            #HMI.Sts.Name := #Users[#Found].Name;
@@ -331,10 +402,19 @@ BEGIN
 	            #Login_Now := TRUE;
 	        END_IF;
 	        
-	        //Tell the Pi that this card is done
+	        // Tell the Pi that this card is done
 	        #Regs[#R_ACK] := #Last_Seq;
 	    END_IF;
-	    END_REGION
+	END_REGION
+	    
+	REGION 2b - Registration timeout
+	    // Restarts with every card, so each step gets the full time
+	    #T_Reg(IN := ((#Reg.Sts.Step = 10) OR (#Reg.Sts.Step = 20)) AND NOT #Reg_Card,
+	           PT := #Reg.Par.T_Timeout);
+	    IF #T_Reg.Q THEN
+	        #Reg.Sts.Step := 94;                         // timeout
+	    END_IF;
+	END_REGION
 	    
 	    REGION 3 - Logout (same card, HMI button, auto logout)
 	        //Timer restarts with every login
@@ -414,6 +494,10 @@ NON_RETAIN
 
 
 BEGIN
+   User[1].UID := 3309378;
+   User[1]."Name" := 'Master Card';
+   User[1].Level := 5;
+   User[1].Enabled := TRUE;
 
 END_DATA_BLOCK
 

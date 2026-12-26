@@ -109,6 +109,10 @@ VERSION : 0.1
          Teach : Bool;   // Pulse: store Last_UID into Teach_Slot
          Teach_Slot : Int;   // User slot 1..10 for teach
          Teach_Level : Int;   // Level for the taught card 1..5
+         Reg_Start : Bool;   // Pulse: start registration
+         Reg_Cancel : Bool;   // Pulse: cancel / close registration
+         Reg_Name : String;   // Name of the new user
+         Reg_Level : Int;   // Requested level 1..4
       END_STRUCT;
       Sts : Struct
          Pi_Online : Bool;   // Pi heartbeat is alive
@@ -118,12 +122,33 @@ VERSION : 0.1
          Last_UID : UDInt;   // Last card that was read
          Last_Result : Int;   // 1 login,2 logout, 3 unknown, 4 blocked
          Unknown_Count : Int;   // Number of rejected cards
+         Reg_Step : Int;   // 0 idle, 10 new card, 20 approver, 30 done, 91..95 error
       END_STRUCT;
       Par : Struct
          T_Pi_Timeout : Time := T#3s;   // No Pi heartbeat -> offline
          T_Auto_Logout : Time := T#10m;   // Automatic Logout, T#0S = never
+         T_Reg_Timeout : Time := T#30s;   // Max. wait per registration step
       END_STRUCT;
       Alm : Word;   // Bit 0 = Pi offline, Bit 1 = unknown card
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typeBadgeReg_HMI"
+VERSION : 0.1
+   STRUCT
+      cmd : Struct
+         Start : Bool;   // Pulse: start registration
+         Cancel : Bool;   // Pulse: cancel / close
+         "Name" : String[20];   // Name of the new user
+         Level : Int;   // Requested level 1..4
+      END_STRUCT;
+      Sts : Struct
+         Step : Int;   // 0 idle, 10 new card, 20 approver, 30 done, 91..95 error
+      END_STRUCT;
+      Par : Struct
+         T_Timeout : Time := T#30S;   // Max. wait per step
+      END_STRUCT;
    END_STRUCT;
 
 END_TYPE
