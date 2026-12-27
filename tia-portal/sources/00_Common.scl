@@ -16,6 +16,7 @@ NON_RETAIN
       Outfeed_3 : "typeOutfeed_HMI";
       Badge : "typeBadge_HMI";   // RFID badge login (Pi link)
       Badge_Reg { S7_SetPoint := 'False'} : "typeBadgeReg_HMI";
+      Nav_Alarm { S7_SetPoint := 'True'} : Int;   // Alarms button: 0 = not logged in (dim), 1 = normal, 2 = alarm (red, flashing)
    END_VAR
 
 
@@ -197,6 +198,7 @@ NON_RETAIN
       Line1_Free : Bool;
       Line2_Free : Bool;
       Line3_Free : Bool;
+      Init : Bool;   // 1-cycle pulse: all FBs restart from zero (Factory I/O reset)
    END_VAR
 
 
@@ -455,6 +457,7 @@ FUNCTION_BLOCK "System"
 VERSION : 0.1
    VAR 
       Start_Edge {InstructionName := 'R_TRIG'; LibVersion := '1.0'; S7_SetPoint := 'False'} : R_TRIG;
+      FIO_Reset {InstructionName := 'R_TRIG'; LibVersion := '1.0'} : R_TRIG;
    END_VAR
 
 
@@ -463,9 +466,14 @@ BEGIN
 	    "Plant".EStop_OK := "Emergency_Stop";
 	END_REGION
 	
+	REGION Init (Neustart: Factory I/O Reset -> alles auf Anfang)
+	    #FIO_Reset(CLK := "FIO_Reset");
+	    "Plant".Init := #FIO_Reset.Q;     // TRUE for exactly one cycle
+	END_REGION
+	
 	REGION Anlagen-Befehle : Taster in Factory I/O Oder HMI
 	    #Start_Edge(CLK := "Start_Button");
-	    
+	    "Plant".Reset := "HMI".Plant.Reset;
 	    "Plant".Start := #Start_Edge.Q OR "HMI".Plant.Start;
 	    "Plant".Stop := NOT "Stop_Button" OR "HMI".Plant.Stop;  // Stop-Taster ist öffener
 	    
@@ -475,11 +483,24 @@ BEGIN
 	    "HMI".Plant.Reset := FALSE;
 	END_REGION
 	
-	REGION Sammelstörung und Meldegeräte 
-	    "Plant".Any_Fault := "HMI".Infeed.Sts.Fault;        // später : OR Line_1 OR Line_2 OR Line_3
+	REGION Sammelstörung und Meldegeräte
+	    // Collective fault: any station in fault
+	    "Plant".Any_Fault := "HMI".Infeed.Sts.Fault
+	    OR "HMI".Line_1.Sts.Fault OR "HMI".Line_2.Sts.Fault OR "HMI".Line_3.Sts.Fault
+	    OR "HMI".Crane_0.Sts.Fault OR "HMI".Crane_1.Sts.Fault OR "HMI".Crane_2.Sts.Fault
+	    OR "HMI".Outfeed.Sts.Fault OR "HMI".Outfeed_2.Sts.Fault OR "HMI".Outfeed_3.Sts.Fault;
 	    
 	    "Warning_Light" := "Plant".Any_Fault OR NOT "Plant".EStop_OK;
 	    "Alarm_Siren" := NOT "Plant".EStop_OK;
+	    
+	    // Alarms button in HMI footer: alarm has priority over login state
+	    IF "Plant".Any_Fault OR NOT "Plant".EStop_OK THEN
+	        "HMI".Nav_Alarm := 2;
+	    ELSIF "HMI".Badge.Sts.Logged_In THEN
+	        "HMI".Nav_Alarm := 1;
+	    ELSE
+	        "HMI".Nav_Alarm := 0;
+	    END_IF;
 	END_REGION
 	
 END_FUNCTION_BLOCK
@@ -489,7 +510,7 @@ DATA_BLOCK "Badge_Users"
 VERSION : 0.1
 NON_RETAIN
    VAR RETAIN
-      User { S7_SetPoint := 'False'} : Array[1..10] of "typeBadgeUser";   // User table, survives power off
+      User : Array[1..10] of "typeBadgeUser";   // User table, survives power off
    END_VAR
 
 

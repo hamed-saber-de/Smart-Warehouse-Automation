@@ -14,6 +14,7 @@ VERSION : 0.1
       Chain_Request : Bool;   // Handover request: new package coming to chain transfer
       Pkg_Scale { S7_SetPoint := 'False'} : "typePackage";   // Data record of package on scale
       Pkg_Chain : "typePackage";   // Data record of package on chain transfer
+      Empty_Pkg : "typePackage";   // Never written: always holds start values
       Weight : Real;
       Cnt_Light : DInt;   // Counter for light package IDs
       Cnt_Medium : DInt;   // Counter for medium package IDs
@@ -39,6 +40,41 @@ VERSION : 0.1
 
 
 BEGIN
+	//========================================================================
+	REGION 0 - Init (restart from zero after Factory I/O reset)
+	    //========================================================================
+	    IF "Plant".Init THEN
+	        #Running := FALSE;
+	        #Fault := FALSE;
+	        // Scale zone
+	        #Step := 0;
+	        #Step_Last := 0;
+	        #Pkg_Scale := #Empty_Pkg;
+	        #Weight := 0.0;
+	        #Class := 0;
+	        // Chain zone
+	        #Step_Chain := 0;
+	        #Step_Chain_Last := 0;
+	        #Chain_Request := FALSE;
+	        #Pkg_Chain := #Empty_Pkg;
+	        // Package IDs start again at x00001 (rack is empty too)
+	        #Cnt_Light := 0;
+	        #Cnt_Medium := 0;
+	        #Cnt_Heavy := 0;
+	        // Timers
+	        RESET_TIMER(#T_Step);
+	        RESET_TIMER(#T_Settle);
+	        RESET_TIMER(#T_Step_Chain);
+	        RESET_TIMER(#T_Chain_Free);
+	        // Mailboxes to the lines (Infeed is the sender)
+	        "Track".L1_In_Valid := FALSE;
+	        "Track".L2_In_Valid := FALSE;
+	        "Track".L3_In_Valid := FALSE;
+	        // HMI status / counters
+	        "HMI".Infeed.Sts.Parts_Count := 0;
+	        "HMI".Infeed.Alm := 16#0000;
+	    END_IF;
+	END_REGION
 	//========================================================================
 	REGION 1 - Befehle und Betriebsart
 	//========================================================================
@@ -207,6 +243,9 @@ BEGIN
 	                ELSIF #Pkg_Chain.Class = 2 THEN
 	                    "Track".L2_In := #Pkg_Chain;
 	                    "Track".L2_In_Valid := TRUE;
+	                ELSIF #Pkg_Chain.Class = 3 THEN          
+	                    "Track".L3_In := #Pkg_Chain;
+	                    "Track".L3_In_Valid := TRUE;
 	                END_IF;
 	                #Step_Chain := 0;
 	                

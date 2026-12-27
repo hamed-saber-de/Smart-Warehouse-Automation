@@ -1,4 +1,449 @@
-﻿FUNCTION_BLOCK "Line_2"
+﻿FUNCTION_BLOCK "Crane_1"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.2
+   VAR 
+      Mode : Int;   // 0 = off, 1 = auto, 2 = manual
+      Running : Bool;   // Automatic mode running
+      Fault : Bool;   // Fault active (reset required)
+      Step : Int;   // Current step: 10..80 = store, 100..170 = retrieve
+      Step_Last : Int;   // Step of previous cycle (for timeout reset)
+      Watchdog : Bool;   // Step time monitoring active
+      Target : DInt;   // Target position for crane (55 = rest / pickup)
+      Cell : Int;   // Cell of current job
+      Pkg : "typePackage";   // Record of package on crane
+      Empty_Pkg : "typePackage";   // Never written: always holds start values
+      Empty_Slot : "typeSlot";   // Never written: always holds start values (empty cell)
+      Has_Moved : Bool;   // Crane has really moved since travel step started
+      Ret_Pending : Bool;   // Retrieval request accepted (latched until done)
+      Ret_Cell : Int;   // Cell to retrieve
+      T_Arrive {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Crane standing still long enough = arrived
+      T_Lift {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Lift up / down time
+      T_Step {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Step timeout timer
+   END_VAR
+
+   VAR_TEMP 
+      Start_Req : Bool;   // Start command (button or HMI)
+      Stop_Req : Bool;   // Stop command (button or HMI)
+      Reset_Req : Bool;   // Fault reset command
+      Auto_Run : Bool;   // Auto mode running
+      Man : Bool;   // Manual mode
+      Travel : Bool;   // Current step is a travel step
+      Arrived : Bool;   // Crane has arrived at target
+      Pick_Limit : Bool;   // Fork at limit on infeed side
+      Store_Limit : Bool;   // Fork at limit on rack side
+      Out_Limit : Bool;   // Fork at limit on outfeed side
+      Req_Cell : Int;   // Cell of a new retrieval request
+      c : Int;
+   END_VAR
+
+
+BEGIN
+	// =================================================================
+	REGION 0 - Init (restart from zero after Factory I/O reset)
+	    // =================================================================
+	    IF "Plant".Init THEN
+	        #Running := FALSE;
+	        #Fault := FALSE;
+	        #Step := 0;
+	        #Step_Last := 0;
+	        #Target := 0;
+	        #Cell := 0;
+	        #Pkg := #Empty_Pkg;
+	        #Has_Moved := FALSE;
+	        #Ret_Pending := FALSE;
+	        #Ret_Cell := 0;
+	        RESET_TIMER(#T_Arrive);
+	        RESET_TIMER(#T_Lift);
+	        RESET_TIMER(#T_Step);
+	        // Rack of line 2: Factory I/O reset empties it, so the memory must be empty too
+	        FOR #c := 1 TO 54 DO
+	            "Warehouse".Cell[2, #c] := #Empty_Slot;
+	        END_FOR;
+	        // Mailbox to outfeed (Crane_1 is the sender)
+	        "Track".Out_2_Valid := FALSE;
+	        // HMI status / counters
+	        "HMI".Crane_1.Ret_Req := FALSE;
+	        "HMI".Crane_1.Last_Cell := 0;
+	        "HMI".Crane_1.Ret_Count := 0;
+	        "HMI".Crane_1.Sts.Parts_Count := 0;
+	        "HMI".Crane_1.Alm := 16#0000;
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 1 - Commands and operating mode
+	    // =================================================================
+	    #Start_Req := "Plant".Start OR "HMI".Crane_1.Cmd.Start;
+	    #Stop_Req := "Plant".Stop OR "HMI".Crane_1.Cmd.Stop;
+	    #Reset_Req := "Plant".Reset OR "HMI".Crane_1.Cmd.Reset;
+	    
+	    IF NOT #Running THEN
+	        IF "HMI".Crane_1.Cmd.Mode_Auto THEN
+	            #Mode := 1;
+	        ELSIF "HMI".Crane_1.Cmd.Mode_Manual THEN
+	            #Mode := 2;
+	        END_IF;
+	    END_IF;
+	    
+	    // Without HMI: start button switches to automatic
+	    IF #Start_Req AND #Mode = 0 THEN
+	        #Mode := 1;
+	    END_IF;
+	    
+	    IF NOT "Plant".EStop_OK OR #Stop_Req OR #Fault OR #Mode <> 1 THEN
+	        #Running := FALSE;
+	    ELSIF #Start_Req THEN
+	        #Running := TRUE;
+	    END_IF;
+	    
+	    IF #Reset_Req THEN
+	        #Fault := FALSE;
+	        "HMI".Crane_1.Alm := 16#0000;
+	    END_IF;
+	    
+	    // Clear HMI pulses
+	    "HMI".Crane_1.Cmd.Start := FALSE;
+	    "HMI".Crane_1.Cmd.Stop := FALSE;
+	    "HMI".Crane_1.Cmd.Reset := FALSE;
+	    "HMI".Crane_1.Cmd.Mode_Auto := FALSE;
+	    "HMI".Crane_1.Cmd.Mode_Manual := FALSE;
+	    
+	    #Auto_Run := (#Mode = 1) AND #Running;
+	    #Man := (#Mode = 2);
+	END_REGION
+	
+	// =================================================================
+	REGION 2 - Retrieval request: check and latch (one request at a time)
+	    // =================================================================
+	    IF "HMI".Crane_1.Ret_Req THEN
+	        "HMI".Crane_1.Ret_Req := FALSE;              // pulse handled
+	        IF NOT #Ret_Pending THEN
+	            // By cell number, or by ID if no cell given
+	            IF "HMI".Crane_1.Ret_Cell > 0 THEN
+	                #Req_Cell := "HMI".Crane_1.Ret_Cell;
+	            ELSE
+	                #Req_Cell := "Find_Cell_By_ID"(Line := 2, ID := "HMI".Crane_1.Ret_ID);
+	            END_IF;
+	            
+	            // Valid only if the cell really holds a stored package
+	            IF #Req_Cell >= 1 AND #Req_Cell <= 54 THEN
+	                IF "Warehouse".Cell[2, #Req_Cell].Status = 2 THEN
+	                    #Ret_Cell := #Req_Cell;
+	                    #Ret_Pending := TRUE;
+	                    "Warehouse".Cell[2, #Req_Cell].Status := 3;   // retrieval requested
+	                    "HMI".Crane_1.Alm.%X3 := FALSE;
+	                ELSE
+	                    "HMI".Crane_1.Alm.%X3 := TRUE;   // Bit 3: cell empty
+	                END_IF;
+	            ELSE
+	                "HMI".Crane_1.Alm.%X3 := TRUE;       // Bit 3: ID not found / invalid cell
+	            END_IF;
+	        END_IF;
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 3 - Helper signals
+	    // =================================================================
+	    // Travel steps: 10 (to rest), 50 (to cell), 100 (to cell), 140 (to outfeed)
+	    #Travel := (#Step = 10) OR (#Step = 50) OR (#Step = 100) OR (#Step = 140);
+	    
+	    // Has_Moved: did the crane really move since this travel step started?
+	    //   Reset in every step that is not a travel step
+	    IF NOT #Travel THEN
+	        #Has_Moved := FALSE;
+	    ELSIF "C1_Moving_X" OR "C1_Moving_Z" THEN
+	        #Has_Moved := TRUE;
+	    END_IF;
+	    
+	    // Arrived: standstill for T_Arrive AND (moved OR already at target)
+	    //   Already at target: step 10 (crane at rest) or retrieval from the outfeed position itself
+	    #T_Arrive(IN := NOT "C1_Moving_X" AND NOT "C1_Moving_Z" AND #Travel,
+	              PT := "HMI".Crane_1.Par.T_Arrive);
+	    #Arrived := #T_Arrive.Q AND (#Has_Moved OR (#Step = 10)
+	    OR ((#Step = 140) AND (#Cell = "HMI".Crane_1.Par.Out_Pos)));
+	    
+	    // Fork limits per side (directions are parameters)
+	    IF "HMI".Crane_1.Par.Pick_Right THEN
+	        #Pick_Limit := "C1_Right_Limit";
+	    ELSE
+	        #Pick_Limit := "C1_Left_Limit";
+	    END_IF;
+	    IF "HMI".Crane_1.Par.Store_Right THEN
+	        #Store_Limit := "C1_Right_Limit";
+	    ELSE
+	        #Store_Limit := "C1_Left_Limit";
+	    END_IF;
+	    IF "HMI".Crane_1.Par.Out_Right THEN
+	        #Out_Limit := "C1_Right_Limit";
+	    ELSE
+	        #Out_Limit := "C1_Left_Limit";
+	    END_IF;
+	    
+	    // Lift has no sensor -> wait a fixed time (all lift up / down steps)
+	    #T_Lift(IN := (#Step = 30) OR (#Step = 45) OR (#Step = 55) OR (#Step = 70)
+	            OR (#Step = 120) OR (#Step = 135) OR (#Step = 145) OR (#Step = 160),
+	            PT := "HMI".Crane_1.Par.T_Lift);
+	END_REGION
+	
+	// =================================================================
+	REGION 4 - Crane sequence
+	    //   Jobs are chosen ONLY in step 0 -> a running job is never interrupted
+	    // =================================================================
+	    #Watchdog := FALSE;
+	    
+	    IF #Auto_Run THEN
+	        CASE #Step OF
+	            0:  // ---- Idle at rest: choose next job
+	                #Target := 55;
+	                IF #Ret_Pending AND "Track".Out_2_Free AND "C1_Middle_Limit" THEN
+	                    // Priority 1: retrieval (customer is waiting)
+	                    #Cell := #Ret_Cell;
+	                    #Pkg.ID := "Warehouse".Cell[2, #Cell].ID;
+	                    #Pkg.Barcode := "Warehouse".Cell[2, #Cell].Barcode;
+	                    #Pkg.Weight := "Warehouse".Cell[2, #Cell].Weight;
+	                    #Pkg.Class := "Warehouse".Cell[2, #Cell].Class;
+	                    #Pkg.Height := "Warehouse".Cell[2, #Cell].Height;
+	                    #Pkg.Line := 2;
+	                    #Step := 100;
+	                    
+	                ELSIF "Track".C1_In_Valid AND "C1_Middle_Limit" THEN
+	                    // Priority 2: storage. Choose cell: weight first, height second
+	                    #Cell := "Find_Free_Cell"(Line := 2,
+	                                              Weight := "Track".C1_In.Weight,
+	                                              Height := "Track".C1_In.Height);
+	                    IF #Cell > 0 THEN
+	                        #Pkg := "Track".C1_In;           // take over record
+	                        "Track".C1_In_Valid := FALSE;    // mailbox emptied
+	                        "HMI".Crane_1.Alm.%X2 := FALSE;
+	                        #Step := 10;
+	                    ELSE
+	                        "HMI".Crane_1.Alm.%X2 := TRUE;   // Bit 2: warehouse full
+	                    END_IF;
+	                END_IF;
+	                
+	                // ========== STORE: infeed conveyor -> rack ==========
+	            10: // ---- Go to pickup position (rest 55)
+	                #Watchdog := TRUE;
+	                #Target := 55;
+	                IF #Arrived THEN
+	                    #Step := 20;
+	                END_IF;
+	                
+	            20: // ---- Fork into pallet on infeed conveyor
+	                #Watchdog := TRUE;
+	                IF #Pick_Limit THEN
+	                    #Step := 30;
+	                END_IF;
+	                
+	            30: // ---- Lift up: pallet off the conveyor
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 40;
+	                END_IF;
+	                
+	            40: // ---- Fork back to middle: package is on the crane
+	                #Watchdog := TRUE;
+	                IF "C1_Middle_Limit" THEN
+	                    #Step := 45;
+	                END_IF;
+	                
+	            45: // ---- Lift down before travel
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 50;
+	                END_IF;
+	                
+	            50: // ---- Travel to storage cell
+	                #Watchdog := TRUE;
+	                #Target := #Cell;
+	                IF #Arrived THEN
+	                    #Step := 55;
+	                END_IF;
+	                
+	            55: // ---- Lift up again before fork goes into rack
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 60;
+	                END_IF;
+	                
+	            60: // ---- Fork into rack
+	                #Watchdog := TRUE;
+	                IF #Store_Limit THEN
+	                    #Step := 70;
+	                END_IF;
+	                
+	            70: // ---- Lift down: pallet rests on the rack
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 80;
+	                END_IF;
+	                
+	            80: // ---- Fork back to middle -> update warehouse memory
+	                #Watchdog := TRUE;
+	                IF "C1_Middle_Limit" THEN
+	                    "Warehouse".Cell[2, #Cell].ID := #Pkg.ID;
+	                    "Warehouse".Cell[2, #Cell].Barcode := #Pkg.Barcode;
+	                    "Warehouse".Cell[2, #Cell].Weight := #Pkg.Weight;
+	                    "Warehouse".Cell[2, #Cell].Class := #Pkg.Class;
+	                    "Warehouse".Cell[2, #Cell].Height := #Pkg.Height;
+	                    "Warehouse".Cell[2, #Cell].Status := 2;          // stored
+	                    "HMI".Crane_1.Last_Cell := #Cell;
+	                    "HMI".Crane_1.Sts.Parts_Count := "HMI".Crane_1.Sts.Parts_Count + 1;
+	                    #Step := 0;                                       // back to rest
+	                END_IF;
+	                
+	                // ========== RETRIEVE: rack -> outfeed conveyor ==========
+	            100: // ---- Travel to cell (lift down)
+	                #Watchdog := TRUE;
+	                #Target := #Cell;
+	                IF #Arrived THEN
+	                    #Step := 110;
+	                END_IF;
+	                
+	            110: // ---- Fork into rack, under the pallet
+	                #Watchdog := TRUE;
+	                IF #Store_Limit THEN
+	                    #Step := 120;
+	                END_IF;
+	                
+	            120: // ---- Lift up: pallet off the rack
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 130;
+	                END_IF;
+	                
+	            130: // ---- Fork back to middle: package is on the crane
+	                #Watchdog := TRUE;
+	                IF "C1_Middle_Limit" THEN
+	                    #Step := 135;
+	                END_IF;
+	                
+	            135: // ---- Lift down before travel
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 140;
+	                END_IF;
+	                
+	            140: // ---- Travel to outfeed position
+	                #Watchdog := TRUE;
+	                #Target := INT_TO_DINT("HMI".Crane_1.Par.Out_Pos);
+	                IF #Arrived THEN
+	                    #Step := 145;
+	                END_IF;
+	                
+	            145: // ---- Lift up before fork goes over the outfeed conveyor
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 150;
+	                END_IF;
+	                
+	            150: // ---- Fork to outfeed side
+	                #Watchdog := TRUE;
+	                IF #Out_Limit THEN
+	                    #Step := 160;
+	                END_IF;
+	                
+	            160: // ---- Lift down: pallet rests on outfeed conveyor
+	                #Watchdog := TRUE;
+	                IF #T_Lift.Q AND NOT "C1_Moving_Z" THEN
+	                    #Step := 170;
+	                END_IF;
+	                
+	            170: // ---- Fork back to middle -> cell empty, record to outfeed
+	                //      Only if outfeed sensor confirms the pallet is on the conveyor!
+	                #Watchdog := TRUE;
+	                IF "C1_Middle_Limit" AND "OF2_Sensor_Load" THEN
+	                    "Warehouse".Cell[2, #Cell].ID := 0;
+	                    "Warehouse".Cell[2, #Cell].Barcode := '';
+	                    "Warehouse".Cell[2, #Cell].Weight := 0.0;
+	                    "Warehouse".Cell[2, #Cell].Class := 0;
+	                    "Warehouse".Cell[2, #Cell].Height := 0;
+	                    "Warehouse".Cell[2, #Cell].Status := 0;          // empty
+	                    "Track".Out_2 := #Pkg;
+	                    "Track".Out_2_Valid := TRUE;                        // outfeed: please take it
+	                    #Ret_Pending := FALSE;                            // ready for next request
+	                    "HMI".Crane_1.Ret_Count := "HMI".Crane_1.Ret_Count + 1;
+	                    #Step := 0;                                       // back to rest
+	                END_IF;
+	                
+	            ELSE
+	                #Step := 0;
+	        END_CASE;
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 5 - Step monitoring
+	    // =================================================================
+	    #T_Step(IN := #Watchdog AND (#Step = #Step_Last),
+	            PT := "HMI".Crane_1.Par.T_Step_Timeout);
+	    #Step_Last := #Step;
+	    IF #T_Step.Q THEN
+	        #Fault := TRUE;
+	        "HMI".Crane_1.Alm.%X1 := TRUE;             // Bit 1: step timeout
+	    END_IF;
+	    IF NOT "Plant".EStop_OK THEN
+	        "HMI".Crane_1.Alm.%X0 := TRUE;             // Bit 0: emergency stop
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 6 - Outputs (only here!)
+	    // =================================================================
+	    IF #Man THEN
+	        "C1_Fork_Left" := "HMI".Crane_1.Cmd.Man[0] AND "Plant".EStop_OK
+	        AND NOT "HMI".Crane_1.Cmd.Man[1];
+	        "C1_Fork_Right" := "HMI".Crane_1.Cmd.Man[1] AND "Plant".EStop_OK
+	        AND NOT "HMI".Crane_1.Cmd.Man[0];
+	        "C1_Lift" := "HMI".Crane_1.Cmd.Man[2] AND "Plant".EStop_OK;
+	        // Travel interlock: target may only CHANGE with fork in the middle
+	        IF NOT "Plant".EStop_OK THEN
+	            "C1_Target_Pos" := 0;
+	        ELSIF "C1_Middle_Limit" THEN
+	            "C1_Target_Pos" := INT_TO_DINT("HMI".Crane_1.Man_Target);
+	        END_IF;
+	    ELSE
+	        // Forks stay out until the lift has finished
+	        //   infeed side: 20+30, rack side: 60+70 / 110+120, outfeed side: 150+160
+	        "C1_Fork_Right" := #Auto_Run AND
+	        ((((#Step = 20) OR (#Step = 30)) AND "HMI".Crane_1.Par.Pick_Right)
+	        OR (((#Step = 60) OR (#Step = 70) OR (#Step = 110) OR (#Step = 120))
+	        AND "HMI".Crane_1.Par.Store_Right)
+	        OR (((#Step = 150) OR (#Step = 160)) AND "HMI".Crane_1.Par.Out_Right));
+	        "C1_Fork_Left" := #Auto_Run AND
+	        ((((#Step = 20) OR (#Step = 30)) AND NOT "HMI".Crane_1.Par.Pick_Right)
+	        OR (((#Step = 60) OR (#Step = 70) OR (#Step = 110) OR (#Step = 120))
+	        AND NOT "HMI".Crane_1.Par.Store_Right)
+	        OR (((#Step = 150) OR (#Step = 160)) AND NOT "HMI".Crane_1.Par.Out_Right));
+	        // Lift up only while a pallet is lifted / carried at fork height, never while traveling
+	        "C1_Lift" := #Auto_Run AND
+	        ((#Step = 30) OR (#Step = 40) OR (#Step = 55) OR (#Step = 60)
+	        OR (#Step = 120) OR (#Step = 130) OR (#Step = 145) OR (#Step = 150));
+	        // Travel interlock: target may only CHANGE with fork in the middle.
+	        // Fork out -> keep last target (crane holds position, lift stays free)
+	        IF NOT #Auto_Run THEN
+	            "C1_Target_Pos" := 0;
+	        ELSIF "C1_Middle_Limit" THEN
+	            "C1_Target_Pos" := #Target;
+	        END_IF;
+	    END_IF;
+	END_REGION
+	
+	// =================================================================
+	REGION 7 - Status to HMI
+	    // =================================================================
+	    "HMI".Crane_1.Sts.Mode := #Mode;
+	    "HMI".Crane_1.Sts.Step := #Step;
+	    "HMI".Crane_1.Sts.Running := #Running;
+	    "HMI".Crane_1.Sts.Fault := #Fault;
+	    "HMI".Crane_1.Ret_Pending := #Ret_Pending;
+	END_REGION
+	
+	
+END_FUNCTION_BLOCK
+
+FUNCTION_BLOCK "Line_2"
 { S7_Optimized_Access := 'TRUE' }
 VERSION : 0.4
    VAR 
@@ -18,6 +463,7 @@ VERSION : 0.4
       Z5 : "Zone";   // Zone 5: last zone before turntable
       TT_Accept : Bool;   // Turntable ready to receive a package
       Pkg_TT : "typePackage";   // Record of package on turntable
+      Empty_Pkg : "typePackage";
       Step_TT : Int;   // Current step of turntable sequence
       Step_TT_Last : Int;   // Turntable step of previous cycle (for timeout reset)
       Watchdog_TT : Bool;   // Step time monitoring active for turntable
@@ -45,7 +491,41 @@ VERSION : 0.4
 
 
 BEGIN
-	
+	// =================================================================
+	REGION 0 - Init (restart from zero after Factory I/O reset)
+	    // =================================================================
+	    IF "Plant".Init THEN
+	        #Running := FALSE;
+	        #Fault := FALSE;
+	        // FIFO and height measurement
+	        FOR #i := 1 TO 8 DO
+	            #Queue[#i] := #Empty_Pkg;
+	        END_FOR;
+	        #Count := 0;
+	        #Line_Full := FALSE;
+	        #Measuring := FALSE;
+	        #Height_Max := 0;
+	        #B_Pass := FALSE;
+	        // Turntable and exit conveyor
+	        #Step_TT := 0;
+	        #Step_TT_Last := 0;
+	        #Pkg_TT := #Empty_Pkg;
+	        #Out_Busy := FALSE;
+	        #Out_Arrived := FALSE;
+	        #Pkg_Out := #Empty_Pkg;
+	        // Timers
+	        RESET_TIMER(#T_Full);
+	        RESET_TIMER(#T_TT_Centered);
+	        RESET_TIMER(#T_TT_Exit_Free);
+	        RESET_TIMER(#T_Out_Free);
+	        RESET_TIMER(#T_TT_Step);
+	        // Mailbox to crane (Line_2 is the sender)
+	        "Track".C1_In_Valid := FALSE;
+	        // HMI status
+	        "HMI".Line_2.Last_Height := 0;
+	        "HMI".Line_2.Alm := 16#0000;
+	    END_IF;
+	END_REGION
 	
 	// =================================================================
 	REGION 1 - Commands and operating mode
@@ -174,27 +654,32 @@ BEGIN
 	    #TT_Accept := (#Step_TT = 0) AND "L2_TT_Limit_0"
 	    AND NOT "L2_TT_Front_Limit" AND NOT "L2_TT_Back_Limit";
 	    
-	    #Z1(Run := #Auto_Run,
+	    #Z1(Init := "Plant".Init,
+	        Run := #Auto_Run,
 	        Sensor_End := "L2_Sensor_Z1_End",
 	        Incoming := "Infeed_Sensor_Exit_Straight",           // DS31: package coming from chain
 	        Next_Ready := #Z2.Ready,
 	        T_Gap := "HMI".Line_2.Par.T_Gap);
-	    #Z2(Run := #Auto_Run,
+	    #Z2(Init := "Plant".Init,
+	        Run := #Auto_Run,
 	        Sensor_End := "L2_Sensor_Z2_End",
 	        Incoming := #Z1.Passing,
 	        Next_Ready := #Z3.Ready,
 	        T_Gap := "HMI".Line_2.Par.T_Gap);
-	    #Z3(Run := #Auto_Run,
+	    #Z3(Init := "Plant".Init,
+	        Run := #Auto_Run,
 	        Sensor_End := "L2_Sensor_Z3_End",
 	        Incoming := #Z2.Passing,
 	        Next_Ready := #Z4.Ready,
 	        T_Gap := "HMI".Line_2.Par.T_Gap);
-	    #Z4(Run := #Auto_Run,
+	    #Z4(Init := "Plant".Init,
+	        Run := #Auto_Run,
 	        Sensor_End := "L2_Sensor_Z4_End",
 	        Incoming := #Z3.Passing,
 	        Next_Ready := #Z5.Ready,
 	        T_Gap := "HMI".Line_2.Par.T_Gap);
-	    #Z5(Run := #Auto_Run,
+	    #Z5(Init := "Plant".Init,
+	        Run := #Auto_Run,
 	        Sensor_End := "L2_Sensor_Z5_End",
 	        Incoming := #Z4.Passing,
 	        Next_Ready := #TT_Accept,
@@ -374,6 +859,7 @@ VERSION : 0.1
       Step_Last : Int;   // Step of previous cycle (for timeout reset)
       Watchdog : Bool;   // Step time monitoring active
       Pkg : "typePackage";   // Record of package in outfeed
+      Empty_Pkg : "typePackage";
       T_TT_Centered {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Both TT limits free = package centered
       T_TT_Exit_Free {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Front limit free = package left TT
       T_End_Free {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // End sensor free = package shipped (debounced falling edge)
@@ -390,7 +876,25 @@ VERSION : 0.1
 
 
 BEGIN
-	
+	// =================================================================
+	REGION 0 - Init (restart from zero after Factory I/O reset)
+	    // =================================================================
+	    IF "Plant".Init THEN
+	        #Running := FALSE;
+	        #Fault := FALSE;
+	        #Step := 0;
+	        #Step_Last := 0;
+	        #Pkg := #Empty_Pkg;
+	        RESET_TIMER(#T_TT_Centered);
+	        RESET_TIMER(#T_TT_Exit_Free);
+	        RESET_TIMER(#T_End_Free);
+	        RESET_TIMER(#T_Step);
+	        // HMI status / counters
+	        "HMI".Outfeed_2.Last_ID := 0;
+	        "HMI".Outfeed_2.Sts.Parts_Count := 0;
+	        "HMI".Outfeed_2.Alm := 16#0000;
+	    END_IF;
+	END_REGION
 	
 	// =================================================================
 	REGION 1 - Commands and operating mode
@@ -564,6 +1068,16 @@ BEGIN
 	
 	
 END_FUNCTION_BLOCK
+
+DATA_BLOCK "Crane_1_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.2
+NON_RETAIN
+"Crane_1"
+
+BEGIN
+
+END_DATA_BLOCK
 
 DATA_BLOCK "Line_2_DB"
 { S7_Optimized_Access := 'TRUE' }

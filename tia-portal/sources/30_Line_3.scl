@@ -11,6 +11,8 @@ VERSION : 0.2
       Target : DInt;   // Target position for crane (55 = rest / pickup)
       Cell : Int;   // Cell of current job
       Pkg : "typePackage";   // Record of package on crane
+      Empty_Pkg : "typePackage";
+      Empty_Slot : "typeSlot";
       Has_Moved : Bool;   // Crane has really moved since travel step started
       Ret_Pending : Bool;   // Retrieval request accepted (latched until done)
       Ret_Cell : Int;   // Cell to retrieve
@@ -31,11 +33,42 @@ VERSION : 0.2
       Store_Limit : Bool;   // Fork at limit on rack side
       Out_Limit : Bool;   // Fork at limit on outfeed side
       Req_Cell : Int;   // Cell of a new retrieval request
+      c : Int;
    END_VAR
 
 
 BEGIN
-	
+	// =================================================================
+	REGION 0 - Init (restart from zero after Factory I/O reset)
+	    // =================================================================
+	    IF "Plant".Init THEN
+	        #Running := FALSE;
+	        #Fault := FALSE;
+	        #Step := 0;
+	        #Step_Last := 0;
+	        #Target := 0;
+	        #Cell := 0;
+	        #Pkg := #Empty_Pkg;
+	        #Has_Moved := FALSE;
+	        #Ret_Pending := FALSE;
+	        #Ret_Cell := 0;
+	        RESET_TIMER(#T_Arrive);
+	        RESET_TIMER(#T_Lift);
+	        RESET_TIMER(#T_Step);
+	        // Rack of line 3: Factory I/O reset empties it, so the memory must be empty too
+	        FOR #c := 1 TO 54 DO
+	            "Warehouse".Cell[3, #c] := #Empty_Slot;
+	        END_FOR;
+	        // Mailbox to outfeed (Crane_2 is the sender)
+	        "Track".Out_3_Valid := FALSE;
+	        // HMI status / counters
+	        "HMI".Crane_2.Ret_Req := FALSE;
+	        "HMI".Crane_2.Last_Cell := 0;
+	        "HMI".Crane_2.Ret_Count := 0;
+	        "HMI".Crane_2.Sts.Parts_Count := 0;
+	        "HMI".Crane_2.Alm := 16#0000;
+	    END_IF;
+	END_REGION
 	
 	// =================================================================
 	REGION 1 - Commands and operating mode
@@ -444,6 +477,7 @@ VERSION : 0.4
       Z6 : "Zone";   // Zone 6: last zone before turntable
       TT_Accept : Bool;   // Turntable ready to receive a package
       Pkg_TT : "typePackage";   // Record of package on turntable
+      Empty_Pkg : "typePackage";
       Step_TT : Int;   // Current step of turntable sequence
       Step_TT_Last : Int;   // Turntable step of previous cycle (for timeout reset)
       Watchdog_TT : Bool;   // Step time monitoring active for turntable
@@ -471,7 +505,41 @@ VERSION : 0.4
 
 
 BEGIN
-	
+	// =================================================================
+	REGION 0 - Init (restart from zero after Factory I/O reset)
+	    // =================================================================
+	    IF "Plant".Init THEN
+	        #Running := FALSE;
+	        #Fault := FALSE;
+	        // FIFO and height measurement
+	        FOR #i := 1 TO 8 DO
+	            #Queue[#i] := #Empty_Pkg;
+	        END_FOR;
+	        #Count := 0;
+	        #Line_Full := FALSE;
+	        #Measuring := FALSE;
+	        #Height_Max := 0;
+	        #B_Pass := FALSE;
+	        // Turntable and exit conveyor
+	        #Step_TT := 0;
+	        #Step_TT_Last := 0;
+	        #Pkg_TT := #Empty_Pkg;
+	        #Out_Busy := FALSE;
+	        #Out_Arrived := FALSE;
+	        #Pkg_Out := #Empty_Pkg;
+	        // Timers
+	        RESET_TIMER(#T_Full);
+	        RESET_TIMER(#T_TT_Centered);
+	        RESET_TIMER(#T_TT_Exit_Free);
+	        RESET_TIMER(#T_Out_Free);
+	        RESET_TIMER(#T_TT_Step);
+	        // Mailbox to crane (Line_3 is the sender)
+	        "Track".C2_In_Valid := FALSE;
+	        // HMI status
+	        "HMI".Line_3.Last_Height := 0;
+	        "HMI".Line_3.Alm := 16#0000;
+	    END_IF;
+	END_REGION
 	
 	// =================================================================
 	REGION 1 - Commands and operating mode
@@ -600,32 +668,32 @@ BEGIN
 	    #TT_Accept := (#Step_TT = 0) AND "L3_TT_Limit_0"
 	    AND NOT "L3_TT_Front_Limit" AND NOT "L3_TT_Back_Limit";
 	    
-	    #Z1(Run := #Auto_Run,
+	    #Z1(Init := "Plant".Init,Run := #Auto_Run,
 	        Sensor_End := "L3_Sensor_Z1_End",
 	        Incoming := "Infeed_Sensor_Exit_Right",           // DS6: package coming from chain
 	        Next_Ready := #Z2.Ready,
 	        T_Gap := "HMI".Line_3.Par.T_Gap);
-	    #Z2(Run := #Auto_Run,
+	    #Z2(Init := "Plant".Init,Run := #Auto_Run,
 	        Sensor_End := "L3_Sensor_Z2_End",
 	        Incoming := #Z1.Passing,
 	        Next_Ready := #Z3.Ready,
 	        T_Gap := "HMI".Line_3.Par.T_Gap);
-	    #Z3(Run := #Auto_Run,
+	    #Z3(Init := "Plant".Init,Run := #Auto_Run,
 	        Sensor_End := "L3_Sensor_Z3_End",
 	        Incoming := #Z2.Passing,
 	        Next_Ready := #Z4.Ready,
 	        T_Gap := "HMI".Line_3.Par.T_Gap);
-	    #Z4(Run := #Auto_Run,
+	    #Z4(Init := "Plant".Init,Run := #Auto_Run,
 	        Sensor_End := "L3_Sensor_Z4_End",
 	        Incoming := #Z3.Passing,
 	        Next_Ready := #Z5.Ready,
 	        T_Gap := "HMI".Line_3.Par.T_Gap);
-	    #Z5(Run := #Auto_Run,
+	    #Z5(Init := "Plant".Init,Run := #Auto_Run,
 	        Sensor_End := "L3_Sensor_Z5_End",
 	        Incoming := #Z4.Passing,
 	        Next_Ready := #Z6.Ready,
 	        T_Gap := "HMI".Line_3.Par.T_Gap);
-	    #Z6(Run := #Auto_Run,
+	    #Z6(Init := "Plant".Init,Run := #Auto_Run,
 	        Sensor_End := "L3_Sensor_Z6_End",
 	        Incoming := #Z5.Passing,
 	        Next_Ready := #TT_Accept,
@@ -807,6 +875,7 @@ VERSION : 0.1
       Step_Last : Int;   // Step of previous cycle (for timeout reset)
       Watchdog : Bool;   // Step time monitoring active
       Pkg : "typePackage";   // Record of package in outfeed
+      Empty_Pkg : "typePackage";
       T_TT_Centered {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Both TT limits free = package centered
       T_TT_Exit_Free {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // Front limit free = package left TT
       T_End_Free {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;   // End sensor free = package shipped (debounced falling edge)
@@ -823,7 +892,25 @@ VERSION : 0.1
 
 
 BEGIN
-	
+	// =================================================================
+	REGION 0 - Init (restart from zero after Factory I/O reset)
+	    // =================================================================
+	    IF "Plant".Init THEN
+	        #Running := FALSE;
+	        #Fault := FALSE;
+	        #Step := 0;
+	        #Step_Last := 0;
+	        #Pkg := #Empty_Pkg;
+	        RESET_TIMER(#T_TT_Centered);
+	        RESET_TIMER(#T_TT_Exit_Free);
+	        RESET_TIMER(#T_End_Free);
+	        RESET_TIMER(#T_Step);
+	        // HMI status / counters
+	        "HMI".Outfeed_3.Last_ID := 0;
+	        "HMI".Outfeed_3.Sts.Parts_Count := 0;
+	        "HMI".Outfeed_3.Alm := 16#0000;
+	    END_IF;
+	END_REGION
 	
 	// =================================================================
 	REGION 1 - Commands and operating mode
